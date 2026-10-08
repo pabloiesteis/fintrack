@@ -1,44 +1,44 @@
-<template>
-  <nav class="navbar">
-    <RouterLink to="/" class="navbar__brand">FinTrack</RouterLink>
-    <div class="navbar__links">
-      <RouterLink to="/">Inicio</RouterLink>
-      <RouterLink to="/dashboard">Dashboard</RouterLink>
-      <RouterLink to="/badges">Presupuestos</RouterLink>
-    </div>
-  </nav>
-</template>
-<script lang="ts">
-import { RouterLink, RouterView } from "vue-router";
+<script setup lang="ts">
+import { Bars3Icon, BellIcon } from "@heroicons/vue/24/outline";
+
+const emit = defineEmits<{
+  (e: "toggle-sidebar"): void;
+}>();
 </script>
-<style scoped>
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-md) var(--space-xl);
-  background: var(--color-bg);
-  border-bottom: 2px solid var(--color-primary);
-}
 
-.navbar__brand {
-  font-size: 1.25rem;
-  font-weight: bold;
-  color: var(--color-primary);
-}
+<template>
+  <header
+    class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6"
+  >
+    <div class="flex items-center gap-4">
+      <button
+        @click="emit('toggle-sidebar')"
+        class="p-2 rounded-lg hover:bg-gray-100 text-gray-600 transition-colors"
+      >
+        <Bars3Icon class="w-5 h-5" />
+      </button>
+      <h1 class="text-lg font-semibold text-gray-800">Dashboard</h1>
+    </div>
 
-.navbar__links {
-  display: flex;
-  gap: var(--space-lg);
-}
+    <div class="flex items-center gap-4">
+      <button class="p-2 rounded-lg hover:bg-gray-100 text-gray-600 relative">
+        <BellIcon class="w-5 h-5" />
+        <span
+          class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"
+        ></span>
+      </button>
 
-.navbar__links a {
-  color: var(--color-text-muted);
-  transition: color 0.2s;
-}
-
-.navbar__links a:hover,
-.navbar__links a.router-link-active {
-  color: var(--color-primary);
-}
-</style>
+      <div class="flex items-center gap-3">
+        <div
+          class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-medium text-sm"
+        >
+          U
+        </div>
+        <div class="hidden sm:block">
+          <p class="text-sm font-medium text-gray-800">Usuario</p>
+          <p class="text-xs text-gray-500">usuario@email.com</p>
+        </div>
+      </div>
+    </div>
+  </header>
+</template>
