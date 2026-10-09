@@ -2,6 +2,9 @@
 import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { Bars3Icon, BellIcon } from "@heroicons/vue/24/outline";
+import { useAuthStore } from "@/stores/auth";
+
+const authStore = useAuthStore();
 
 const emit = defineEmits<{
   (e: "toggle-sidebar"): void;
@@ -40,11 +43,13 @@ const pageTitle = computed(() => {
         <div
           class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-700 font-medium text-sm"
         >
-          U
+          {{ authStore.user?.name?.charAt(0).toUpperCase() || "U" }}
         </div>
         <div class="hidden sm:block">
-          <p class="text-sm font-medium text-gray-800">Usuario</p>
-          <p class="text-xs text-gray-500">usuario@email.com</p>
+          <p class="text-sm font-medium text-gray-800">
+            {{ authStore.user?.name }}
+          </p>
+          <p class="text-xs text-gray-500">{{ authStore.user?.email }}</p>
         </div>
       </div>
     </div>

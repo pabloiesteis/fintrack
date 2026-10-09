@@ -9,7 +9,7 @@ import {
 } from "@heroicons/vue/24/outline";
 import { useAuthStore } from "@/stores/auth";
 
-defineProps<{
+const props = defineProps<{
   isOpen: boolean;
 }>();
 
@@ -27,7 +27,7 @@ const menuItems = [
 
 <template>
   <aside
-    class="bg-white border-r border-gray-200 flex flex-col transition-all duration-300 ease-in-out"
+    class="bg-white border-r border-gray-200 flex flex-col transition-all duration-300 ease-in-out hover:w-44"
     :class="isOpen ? 'w-44' : 'w-20'"
   >
     <!-- Logo -->
