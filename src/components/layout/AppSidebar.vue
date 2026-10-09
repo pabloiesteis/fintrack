@@ -7,12 +7,15 @@ import {
   CurrencyDollarIcon,
   ArrowLeftOnRectangleIcon,
 } from "@heroicons/vue/24/outline";
+import { useAuthStore } from "@/stores/auth";
 
 defineProps<{
   isOpen: boolean;
 }>();
 
 const route = useRoute();
+
+const authStore = useAuthStore();
 
 const menuItems = [
   { name: "Dashboard", path: "/", icon: HomeIcon },
@@ -73,9 +76,10 @@ const menuItems = [
     </nav>
 
     <!-- Footer del sidebar -->
-    <div class="flex overflow-hidden px-4 border-t border-gray-200">
+    <div class="p-4 border-t border-gray-200">
       <button
-        class="flex items-center gap-3 py-4 px-3.5 whitespace-nowrap rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors"
+        @click="authStore.logout()"
+        class="flex items-center gap-3 w-full px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors"
       >
         <ArrowLeftOnRectangleIcon class="w-5 h-5 shrink-0" />
         <span
@@ -83,23 +87,11 @@ const menuItems = [
           :class="
             isOpen ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2'
           "
-          >Cerrar sesión</span
         >
+          Cerrar sesión
+        </span>
       </button>
     </div>
   </aside>
 </template>
-<style scoped>
-.items-enter-active,
-.items-leave-active {
-  transition: all 0.5s cubic-bezier(0.55, 0, 0.1, 1);
-}
-.items-enter-from,
-.items-leave-to {
-  opacity: 0;
-  transform: scaleY(0.01) translate(30px, 0);
-}
-.items-leave-active {
-  position: absolute;
-}
-</style>
+<style scoped></style>

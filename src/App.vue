@@ -5,7 +5,7 @@ import AppLayout from "./components/layout/AppLayout.vue";
 </script>
 
 <template>
-  <AppLayout />
+  <RouterView />
 </template>
 
 <style scoped>

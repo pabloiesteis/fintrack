@@ -1,9 +1,17 @@
 <script setup lang="ts">
+import { computed } from "vue";
+import { useRoute } from "vue-router";
 import { Bars3Icon, BellIcon } from "@heroicons/vue/24/outline";
 
 const emit = defineEmits<{
   (e: "toggle-sidebar"): void;
 }>();
+
+const route = useRoute();
+
+const pageTitle = computed(() => {
+  return (route.meta.title as string) || "FinTrack";
+});
 </script>
 
 <template>
@@ -17,7 +25,7 @@ const emit = defineEmits<{
       >
         <Bars3Icon class="w-5 h-5" />
       </button>
-      <h1 class="text-lg font-semibold text-gray-800">Dashboard</h1>
+      <h1 class="text-lg font-semibold text-gray-800">{{ pageTitle }}</h1>
     </div>
 
     <div class="flex items-center gap-4">
