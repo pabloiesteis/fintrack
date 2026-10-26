@@ -9,13 +9,12 @@ import {
 } from "@heroicons/vue/24/outline";
 import { useAuthStore } from "@/stores/auth";
 
+const route = useRoute();
+const authStore = useAuthStore();
+
 const props = defineProps<{
   isOpen: boolean;
 }>();
-
-const route = useRoute();
-
-const authStore = useAuthStore();
 
 const menuItems = [
   { name: "Dashboard", path: "/", icon: HomeIcon },
@@ -27,7 +26,7 @@ const menuItems = [
 
 <template>
   <aside
-    class="bg-white border-r border-gray-200 flex flex-col transition-all duration-300 ease-in-out hover:w-44"
+    class="bg-white border-r border-gray-200 flex flex-col transition-all duration-300 ease-in-out"
     :class="isOpen ? 'w-44' : 'w-20'"
   >
     <!-- Logo -->
