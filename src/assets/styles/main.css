@@ -1,9 +1,5 @@
-<<<<<<< HEAD
-@import "tailwindcss";
-=======
 /* src/assets/styles/main.css */
 @import "tailwindcss";
 @import "./variables.css";
 @import "./base.css";
 @import "./utilities.css";
->>>>>>> 91801b8 (feat: frontend v1)

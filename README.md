@@ -59,6 +59,10 @@ Para entender el desarrollo completo desde el scaffold inicial, consulta
 [`RESUMEN_DESARROLLO.md`](./RESUMEN_DESARROLLO.md) o su versión imprimible
 [`RESUMEN_DESARROLLO.pdf`](./RESUMEN_DESARROLLO.pdf).
 
+Si vas a empezar el backend sin experiencia previa, sigue la
+[`GUIA_BACKEND.md`](./GUIA_BACKEND.md): primeros comandos, orden de trabajo y plan
+para compaginarlo con la memoria.
+
 ## Estructura
 
 ```text

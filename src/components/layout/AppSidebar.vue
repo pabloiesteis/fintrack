@@ -11,22 +11,16 @@ import {
 import { useAuthStore } from "@/stores/auth";
 import { initials } from "@/utils/format";
 
-const route = useRoute();
-const authStore = useAuthStore();
-
 const props = defineProps<{
   isOpen: boolean;
 }>();
 
-<<<<<<< HEAD
-=======
 const emit = defineEmits<{ close: [] }>();
 
 const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
 
->>>>>>> 91801b8 (feat: frontend v1)
 const menuItems = [
   { name: "Dashboard", path: "/", icon: HomeIcon },
   { name: "Transacciones", path: "/transactions", icon: BanknotesIcon },
@@ -47,13 +41,8 @@ function handleLogout() {
 
 <template>
   <aside
-<<<<<<< HEAD
-    class="bg-white border-r border-gray-200 flex flex-col transition-all duration-300 ease-in-out"
-    :class="isOpen ? 'w-44' : 'w-20'"
-=======
     class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-gray-200 bg-white transition-all duration-300 md:static md:translate-x-0"
     :class="props.isOpen ? 'translate-x-0 md:w-64' : '-translate-x-full md:w-20'"
->>>>>>> 91801b8 (feat: frontend v1)
   >
     <!-- Logo -->
     <div class="flex h-16 shrink-0 items-center gap-3 border-b border-gray-200 px-5">
