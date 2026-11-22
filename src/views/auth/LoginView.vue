@@ -1,94 +1,132 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
+import {
+  ExclamationTriangleIcon,
+  EyeIcon,
+  EyeSlashIcon,
+  SparklesIcon,
+} from "@heroicons/vue/24/outline";
+import AuthLayout from "@/components/layout/AuthLayout.vue";
+import AppButton from "@/components/ui/AppButton.vue";
 import { useAuthStore } from "@/stores/auth";
+import { getErrorMessage } from "@/services";
 
 const router = useRouter();
+const route = useRoute();
 const authStore = useAuthStore();
 
 const email = ref("");
 const password = ref("");
 const error = ref("");
-const loading = ref(false);
+const showPassword = ref(false);
+
+function fillDemo() {
+  email.value = "demo@fintrack.app";
+  password.value = "demo123";
+  error.value = "";
+}
 
 async function handleLogin() {
   error.value = "";
-  loading.value = true;
-
   try {
     await authStore.login(email.value, password.value);
-    router.push({ name: "dashboard" });
-  } catch (err: any) {
-    error.value = err.message || "Error al iniciar sesión";
-  } finally {
-    loading.value = false;
+    const redirect = route.query.redirect;
+    await router.push(typeof redirect === "string" ? redirect : { name: "dashboard" });
+  } catch (err) {
+    error.value = getErrorMessage(err, "No se pudo iniciar sesión");
   }
 }
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+  <AuthLayout title="Iniciar sesión" subtitle="Accede a tu cuenta de FinTrack">
     <div
-      class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-200 p-8"
+      class="mb-5 rounded-xl border border-indigo-100 bg-indigo-50/70 p-3.5 text-sm"
     >
-      <div class="text-center mb-8">
-        <div
-          class="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-xl mx-auto"
-        >
-          F
+      <div class="flex items-start gap-2.5">
+        <SparklesIcon class="mt-0.5 size-4 shrink-0 text-indigo-500" />
+        <div class="min-w-0 flex-1">
+          <p class="font-medium text-indigo-900">Cuenta de demostración</p>
+          <p class="mt-0.5 text-xs text-indigo-700">
+            demo@fintrack.app · demo123
+          </p>
         </div>
-        <h1 class="mt-4 text-2xl font-bold text-gray-900">Iniciar sesión</h1>
-        <p class="mt-1 text-sm text-gray-500">Accede a tu cuenta de FinTrack</p>
+        <button
+          type="button"
+          class="shrink-0 text-xs font-semibold text-indigo-700 underline-offset-2 hover:underline"
+          @click="fillDemo"
+        >
+          Rellenar
+        </button>
+      </div>
+    </div>
+
+    <form class="space-y-4" @submit.prevent="handleLogin">
+      <div>
+        <label for="login-email" class="mb-1.5 block text-sm font-medium text-gray-700">
+          Email
+        </label>
+        <input
+          id="login-email"
+          v-model="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="tu@email.com"
+          class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+        />
       </div>
 
-      <form @submit.prevent="handleLogin" class="space-y-5">
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1.5"
-            >Email</label
-          >
+      <div>
+        <label for="login-password" class="mb-1.5 block text-sm font-medium text-gray-700">
+          Contraseña
+        </label>
+        <div class="relative">
           <input
-            v-model="email"
-            type="email"
-            required
-            class="w-full px-3.5 py-2.5 rounded-lg border text-black border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
-            placeholder="Introduce tu email"
-          />
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1.5"
-            >Contraseña</label
-          >
-          <input
+            id="login-password"
             v-model="password"
-            type="password"
+            :type="showPassword ? 'text' : 'password'"
             required
             minlength="6"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-black focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
-            placeholder="Contraseña"
+            autocomplete="current-password"
+            placeholder="Tu contraseña"
+            class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 pr-11 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
           />
+          <button
+            type="button"
+            class="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+            :aria-label="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            @click="showPassword = !showPassword"
+          >
+            <EyeSlashIcon v-if="showPassword" class="size-4" />
+            <EyeIcon v-else class="size-4" />
+          </button>
         </div>
+      </div>
 
-        <p v-if="error" class="text-sm text-red-600">{{ error }}</p>
+      <div
+        v-if="error"
+        class="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+        role="alert"
+      >
+        <ExclamationTriangleIcon class="mt-0.5 size-4 shrink-0" />
+        {{ error }}
+      </div>
 
-        <button
-          type="submit"
-          :disabled="loading"
-          class="w-full py-2.5 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium transition disabled:opacity-60 disabled:cursor-not-allowed"
-        >
-          {{ loading ? "Entrando..." : "Iniciar sesión" }}
-        </button>
-      </form>
+      <AppButton type="submit" block :loading="authStore.loading">
+        {{ authStore.loading ? "Entrando..." : "Iniciar sesión" }}
+      </AppButton>
+    </form>
 
-      <p class="mt-6 text-center text-sm text-gray-500">
-        ¿No tienes cuenta?
-        <router-link
-          to="/register"
-          class="text-indigo-600 hover:text-indigo-700 font-medium"
-        >
-          Regístrate
-        </router-link>
-      </p>
-    </div>
-  </div>
+    <p class="mt-6 text-center text-sm text-gray-500">
+      ¿No tienes cuenta?
+      <RouterLink
+        to="/register"
+        class="font-medium text-indigo-600 hover:text-indigo-700"
+      >
+        Regístrate
+      </RouterLink>
+    </p>
+  </AuthLayout>
 </template>

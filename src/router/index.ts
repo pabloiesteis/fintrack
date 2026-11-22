@@ -6,18 +6,18 @@ const routes = [
     path: "/login",
     name: "login",
     component: () => import("@/views/auth/LoginView.vue"),
-    meta: { requiresAuth: false, title: "Login" },
+    meta: { requiresAuth: false, title: "Iniciar sesión" },
   },
   {
     path: "/register",
     name: "register",
     component: () => import("@/views/auth/RegisterView.vue"),
-    meta: { requiresAuth: false, title: "Register" },
+    meta: { requiresAuth: false, title: "Crear cuenta" },
   },
   {
     path: "/",
     component: () => import("@/components/layout/AppLayout.vue"),
-    meta: { requiresAuth: true, title: "Inicio" },
+    meta: { requiresAuth: true },
     children: [
       {
         path: "",
@@ -45,31 +45,36 @@ const routes = [
       },
     ],
   },
+  {
+    path: "/:pathMatch(.*)*",
+    redirect: "/",
+  },
 ];
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
+  scrollBehavior: () => ({ top: 0 }),
 });
 
-router.beforeEach((to, from, next) => {
+router.beforeEach((to) => {
   const authStore = useAuthStore();
-  const isAuthenticated = authStore.isAuthenticated;
+  const requiresAuth = to.meta.requiresAuth !== false;
 
-  // Rutas que requieren autenticación
-  if (
-    to.meta.requiresAuth !== false &&
-    !isAuthenticated &&
-    to.name !== "login" &&
-    to.name !== "register"
-  ) {
-    next({ name: "login" });
+  if (requiresAuth && !authStore.isAuthenticated) {
+    return { name: "login", query: { redirect: to.fullPath } };
   }
-  // Si ya está logueado y va a login/register → redirigir al dashboard
-  else if ((to.name === "login" || to.name === "register") && isAuthenticated) {
-    next({ name: "dashboard" });
-  } else {
-    next();
+
+  if ((to.name === "login" || to.name === "register") && authStore.isAuthenticated) {
+    return { name: "dashboard" };
   }
+
+  return true;
 });
+
+router.afterEach((to) => {
+  const title = (to.meta.title as string) || "FinTrack";
+  document.title = `${title} · FinTrack`;
+});
+
 export default router;

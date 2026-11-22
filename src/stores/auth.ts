@@ -1,96 +1,101 @@
-import { ref, computed } from "vue";
+import { computed, ref } from "vue";
 import { defineStore } from "pinia";
-import { useRouter } from "vue-router";
+import { api, getErrorMessage } from "@/services";
+import type { User } from "@/types";
 
-export interface User {
-  id: number;
-  name: string | undefined;
-  email: string;
+function readStoredUser(): User | null {
+  const raw = localStorage.getItem("user");
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as User;
+  } catch {
+    localStorage.removeItem("user");
+    return null;
+  }
 }
 
 export const useAuthStore = defineStore("auth", () => {
-  const router = useRouter();
-
-  const user = ref<User | null>(null);
+  const user = ref<User | null>(readStoredUser());
   const token = ref<string | null>(localStorage.getItem("token"));
+  const loading = ref(false);
+  const error = ref<string | null>(null);
 
-  const isAuthenticated = computed(() => !!token.value);
+  const isAuthenticated = computed(() => Boolean(token.value));
+  const displayName = computed(() => user.value?.name ?? "Usuario");
 
-  // Login simulado
-  async function login(email: string, password: string) {
-    // Simulación de llamada a API
-    await new Promise((resolve) => setTimeout(resolve, 600));
-
-    // Validación simple (luego se cambiará por la API real)
-    if (email && password.length >= 6) {
-      const fakeUser: User = {
-        id: 1,
-        name: email.split("@")[0],
-        email,
-      };
-
-      const fakeToken = "fake-jwt-token-" + Date.now();
-
-      user.value = fakeUser;
-      token.value = fakeToken;
-
-      localStorage.setItem("token", fakeToken);
-      localStorage.setItem("user", JSON.stringify(fakeUser));
-
-      return true;
-    }
-
-    throw new Error("Credenciales incorrectas");
+  function setSession(nextToken: string, nextUser: User): void {
+    token.value = nextToken;
+    user.value = nextUser;
+    localStorage.setItem("token", nextToken);
+    localStorage.setItem("user", JSON.stringify(nextUser));
   }
 
-  // Registro simulado
-  async function register(name: string, email: string, password: string) {
-    await new Promise((resolve) => setTimeout(resolve, 600));
-
-    if (name && email && password.length >= 6) {
-      const fakeUser: User = {
-        id: 1,
-        name,
-        email,
-      };
-
-      const fakeToken = "fake-jwt-token-" + Date.now();
-
-      user.value = fakeUser;
-      token.value = fakeToken;
-
-      localStorage.setItem("token", fakeToken);
-      localStorage.setItem("user", JSON.stringify(fakeUser));
-
-      return true;
-    }
-
-    throw new Error("Error al registrarse");
-  }
-
-  function logout() {
-    user.value = null;
+  function clearSession(): void {
     token.value = null;
+    user.value = null;
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-    router.push("/login");
   }
 
-  // Recuperar sesión al recargar la página
-  function init() {
-    const savedToken = localStorage.getItem("token");
-    const savedUser = localStorage.getItem("user");
-
-    if (savedToken && savedUser) {
-      token.value = savedToken;
-      user.value = JSON.parse(savedUser);
+  async function login(email: string, password: string): Promise<User> {
+    loading.value = true;
+    error.value = null;
+    try {
+      const response = await api.auth.login(email.trim(), password);
+      setSession(response.token, response.user);
+      return response.user;
+    } catch (err) {
+      error.value = getErrorMessage(err, "No se pudo iniciar sesión");
+      throw err;
+    } finally {
+      loading.value = false;
     }
+  }
+
+  async function register(
+    name: string,
+    email: string,
+    password: string,
+  ): Promise<User> {
+    loading.value = true;
+    error.value = null;
+    try {
+      const response = await api.auth.register(name.trim(), email.trim(), password);
+      setSession(response.token, response.user);
+      return response.user;
+    } catch (err) {
+      error.value = getErrorMessage(err, "No se pudo crear la cuenta");
+      throw err;
+    } finally {
+      loading.value = false;
+    }
+  }
+
+  /**
+   * Restaura la sesión guardada. No redirige: de eso se encarga el router
+   * guard y los componentes que llaman a logout().
+   */
+  function init(): void {
+    const savedToken = localStorage.getItem("token");
+    if (!savedToken) {
+      clearSession();
+      return;
+    }
+    token.value = savedToken;
+    user.value = user.value ?? readStoredUser();
+  }
+
+  function logout(): void {
+    clearSession();
   }
 
   return {
     user,
     token,
+    loading,
+    error,
     isAuthenticated,
+    displayName,
     login,
     register,
     logout,

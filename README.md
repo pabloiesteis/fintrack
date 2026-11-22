@@ -1,42 +1,97 @@
-# fintrack
+# FinTrack — frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+Interfaz web de FinTrack para controlar finanzas personales: autenticación, dashboard,
+transacciones, presupuestos e inversiones. Está lista para funcionar sin backend usando
+datos mock y para conectarse a NestJS cambiando solo dos variables de entorno.
 
-## Recommended IDE Setup
+## Stack
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Vue 3 + TypeScript + Vite + Tailwind CSS 4 + Pinia + Vue Router. Gráficos SVG propios
+(sin dependencias extra). Requiere Node `^22.18.0 || >=24.12.0`.
 
-## Recommended Browser Setup
+## Puesta en marcha
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
+```bash
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Abre la URL que muestra Vite (por defecto `http://localhost:5173`).
 
-```sh
-npm run build
+### Scripts
+
+| Script | Descripción |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo con recarga en caliente |
+| `npm run build` | Type-check (`vue-tsc`) + build de producción en `dist/` |
+| `npm run build-only` | Solo build, sin type-check |
+| `npm run preview` | Sirve `dist/` localmente |
+| `npm run type-check` | Solo comprobación de tipos |
+
+## Modo mock / API real
+
+Por defecto `VITE_USE_MOCKS` no está definido y la app usa `mock.ts`, un backend en
+`localStorage` con datos realistas:
+
+- Usuario demo: **demo@fintrack.app** / **demo123**
+- Categorías, ~80 transacciones de 6 meses, presupuestos mensuales y 5 posiciones.
+- Todo lo que crees/edites se conserva al recargar. Para reiniciar, borra en
+  `localStorage` las claves `fintrack:mock-db:v1`, `token` y `user`.
+
+Para usar el backend NestJS:
+
+```bash
+cp .env.example .env.local
 ```
+
+y en `.env.local`:
+
+```env
+VITE_USE_MOCKS=false
+VITE_API_URL=http://localhost:3000/api
+```
+
+No hay que modificar stores ni vistas: todas consumen la interfaz `Api` desde
+`src/services/index.ts`. El contrato completo de endpoints, DTOs, códigos de estado y
+cálculos está en [`API_CONTRACT.md`](./API_CONTRACT.md).
+
+Para entender el desarrollo completo desde el scaffold inicial, consulta
+[`RESUMEN_DESARROLLO.md`](./RESUMEN_DESARROLLO.md) o su versión imprimible
+[`RESUMEN_DESARROLLO.pdf`](./RESUMEN_DESARROLLO.pdf).
+
+## Estructura
+
+```text
+src/
+├── services/        # Contrato Api, implementaciones mock/http y errores
+├── stores/          # Pinia: auth, categorías, transacciones, presupuestos, inversiones
+├── types/           # Modelos de dominio compartidos con el backend
+├── utils/           # Formato de moneda/fechas
+├── components/
+│   ├── ui/          # Botones, modales, inputs, tablas, gráficos, toasts...
+│   ├── layout/      # Sidebar, navbar, layout responsive y layout de auth
+│   ├── transactions/# Filtros, tabla y formulario de transacciones
+│   ├── budgets/     # Tarjetas de presupuesto y formulario
+│   └── investments/ # Formulario de posiciones
+└── views/           # Login, registro, dashboard y módulos principales
+```
+
+## Funcionalidad
+
+- **Dashboard**: KPIs del mes, evolución ingresos/gastos, distribución por categoría,
+  presupuestos activos y resumen de cartera.
+- **Transacciones**: filtros por mes, tipo, categoría y texto; tabla, paginación, alta,
+  edición y borrado con confirmación.
+- **Presupuestos**: selección de mes, totales, progreso por categoría y estados
+  (normal / aviso / excedido).
+- **Inversiones**: posiciones, valor actual, plusvalías/minusvalías, distribución por
+  tipo y actualización de cotizaciones (CoinGecko se integrará en el backend).
+- Diseño responsive con barra lateral plegable, feedback de carga/éxito/error y
+  formularios validados.
+
+## Recomendaciones de entorno
+
+[VS Code](https://code.visualstudio.com/) + extensión
+[Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar),
+desactivando Vetur. Para depurar en navegador, instala
+[Vue Devtools](https://devtools.vuejs.org/guide/installation.html).

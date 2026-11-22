@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import { ref } from "vue";
 import { useRouter } from "vue-router";
+import {
+  ExclamationTriangleIcon,
+  EyeIcon,
+  EyeSlashIcon,
+} from "@heroicons/vue/24/outline";
+import AuthLayout from "@/components/layout/AuthLayout.vue";
+import AppButton from "@/components/ui/AppButton.vue";
 import { useAuthStore } from "@/stores/auth";
+import { getErrorMessage } from "@/services";
 
 const router = useRouter();
 const authStore = useAuthStore();
@@ -9,102 +17,128 @@ const authStore = useAuthStore();
 const name = ref("");
 const email = ref("");
 const password = ref("");
+const confirmPassword = ref("");
 const error = ref("");
-const loading = ref(false);
+const showPassword = ref(false);
 
 async function handleRegister() {
   error.value = "";
-  loading.value = true;
+
+  if (password.value !== confirmPassword.value) {
+    error.value = "Las contraseñas no coinciden";
+    return;
+  }
 
   try {
     await authStore.register(name.value, email.value, password.value);
-    router.push({ name: "dashboard" });
-  } catch (err: any) {
-    error.value = err.message || "Error al registrarse";
-  } finally {
-    loading.value = false;
+    await router.push({ name: "dashboard" });
+  } catch (err) {
+    error.value = getErrorMessage(err, "No se pudo crear la cuenta");
   }
 }
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gray-50 px-4">
-    <div
-      class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-gray-200 p-8"
-    >
-      <div class="text-center mb-8">
-        <div
-          class="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center text-white font-bold text-xl mx-auto"
-        >
-          F
-        </div>
-        <h1 class="mt-4 text-2xl font-bold text-gray-900">Crear cuenta</h1>
-        <p class="mt-1 text-sm text-gray-500">
-          Empieza a gestionar tus finanzas
-        </p>
+  <AuthLayout title="Crear cuenta" subtitle="Empieza a gestionar tus finanzas">
+    <form class="space-y-4" @submit.prevent="handleRegister">
+      <div>
+        <label for="register-name" class="mb-1.5 block text-sm font-medium text-gray-700">
+          Nombre
+        </label>
+        <input
+          id="register-name"
+          v-model="name"
+          type="text"
+          required
+          autocomplete="name"
+          placeholder="Tu nombre"
+          class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+        />
       </div>
 
-      <form @submit.prevent="handleRegister" class="space-y-5">
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1.5"
-            >Nombre</label
-          >
-          <input
-            v-model="name"
-            type="text"
-            required
-            class="w-full px-3.5 py-2.5 rounded-lg border text-black border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
-            placeholder="Tu nombre"
-          />
-        </div>
+      <div>
+        <label for="register-email" class="mb-1.5 block text-sm font-medium text-gray-700">
+          Email
+        </label>
+        <input
+          id="register-email"
+          v-model="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="tu@email.com"
+          class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+        />
+      </div>
 
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1.5"
-            >Email</label
-          >
+      <div>
+        <label
+          for="register-password"
+          class="mb-1.5 block text-sm font-medium text-gray-700"
+        >
+          Contraseña
+        </label>
+        <div class="relative">
           <input
-            v-model="email"
-            type="email"
-            required
-            class="w-full px-3.5 py-2.5 rounded-lg border text-black border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
-            placeholder="Introduce tu email"
-          />
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1.5"
-            >Contraseña</label
-          >
-          <input
+            id="register-password"
             v-model="password"
-            type="password"
+            :type="showPassword ? 'text' : 'password'"
             required
             minlength="6"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-black focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"
-            placeholder="Introduce tu contraseña (Mínimo 6 caracteres)"
+            autocomplete="new-password"
+            placeholder="Mínimo 6 caracteres"
+            class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 pr-11 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
           />
+          <button
+            type="button"
+            class="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+            :aria-label="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            @click="showPassword = !showPassword"
+          >
+            <EyeSlashIcon v-if="showPassword" class="size-4" />
+            <EyeIcon v-else class="size-4" />
+          </button>
         </div>
+      </div>
 
-        <p v-if="error" class="text-sm text-red-600">{{ error }}</p>
-
-        <button
-          type="submit"
-          :disabled="loading"
-          class="w-full py-2.5 px-4 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-medium transition disabled:opacity-60 disabled:cursor-not-allowed"
+      <div>
+        <label
+          for="register-confirm"
+          class="mb-1.5 block text-sm font-medium text-gray-700"
         >
-          {{ loading ? "Creando cuenta..." : "Registrarse" }}
-        </button>
-      </form>
+          Repetir contraseña
+        </label>
+        <input
+          id="register-confirm"
+          v-model="confirmPassword"
+          :type="showPassword ? 'text' : 'password'"
+          required
+          minlength="6"
+          autocomplete="new-password"
+          placeholder="Repite la contraseña"
+          class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+        />
+      </div>
 
-      <p class="mt-6 text-center text-sm text-gray-500">
-        ¿Ya tienes cuenta?
-        <router-link
-          to="/login"
-          class="text-indigo-600 hover:text-indigo-700 font-medium"
-        >
-          Inicia sesión
-        </router-link>
-      </p>
-    </div>
-  </div>
+      <div
+        v-if="error"
+        class="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+        role="alert"
+      >
+        <ExclamationTriangleIcon class="mt-0.5 size-4 shrink-0" />
+        {{ error }}
+      </div>
+
+      <AppButton type="submit" block :loading="authStore.loading">
+        {{ authStore.loading ? "Creando cuenta..." : "Crear cuenta" }}
+      </AppButton>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-gray-500">
+      ¿Ya tienes cuenta?
+      <RouterLink to="/login" class="font-medium text-indigo-600 hover:text-indigo-700">
+        Inicia sesión
+      </RouterLink>
+    </p>
+  </AuthLayout>
 </template>
