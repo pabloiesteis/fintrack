@@ -5,7 +5,6 @@ import {
   ExclamationTriangleIcon,
   EyeIcon,
   EyeSlashIcon,
-  SparklesIcon,
 } from "@heroicons/vue/24/outline";
 import AuthLayout from "@/components/layout/AuthLayout.vue";
 import AppButton from "@/components/ui/AppButton.vue";
@@ -32,7 +31,9 @@ async function handleLogin() {
   try {
     await authStore.login(email.value, password.value);
     const redirect = route.query.redirect;
-    await router.push(typeof redirect === "string" ? redirect : { name: "dashboard" });
+    await router.push(
+      typeof redirect === "string" ? redirect : { name: "dashboard" },
+    );
   } catch (err) {
     error.value = getErrorMessage(err, "No se pudo iniciar sesión");
   }
@@ -45,7 +46,6 @@ async function handleLogin() {
       class="mb-5 rounded-xl border border-indigo-100 bg-indigo-50/70 p-3.5 text-sm"
     >
       <div class="flex items-start gap-2.5">
-        <SparklesIcon class="mt-0.5 size-4 shrink-0 text-indigo-500" />
         <div class="min-w-0 flex-1">
           <p class="font-medium text-indigo-900">Cuenta de demostración</p>
           <p class="mt-0.5 text-xs text-indigo-700">
@@ -64,7 +64,10 @@ async function handleLogin() {
 
     <form class="space-y-4" @submit.prevent="handleLogin">
       <div>
-        <label for="login-email" class="mb-1.5 block text-sm font-medium text-gray-700">
+        <label
+          for="login-email"
+          class="mb-1.5 block text-sm font-medium text-gray-700"
+        >
           Email
         </label>
         <input
@@ -79,7 +82,10 @@ async function handleLogin() {
       </div>
 
       <div>
-        <label for="login-password" class="mb-1.5 block text-sm font-medium text-gray-700">
+        <label
+          for="login-password"
+          class="mb-1.5 block text-sm font-medium text-gray-700"
+        >
           Contraseña
         </label>
         <div class="relative">
@@ -96,7 +102,9 @@ async function handleLogin() {
           <button
             type="button"
             class="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
-            :aria-label="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            :aria-label="
+              showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'
+            "
             @click="showPassword = !showPassword"
           >
             <EyeSlashIcon v-if="showPassword" class="size-4" />

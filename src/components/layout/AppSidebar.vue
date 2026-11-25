@@ -51,10 +51,8 @@ function handleLogout() {
     <div
       class="flex h-16 shrink-0 items-center gap-3 border-b border-gray-200 px-5 text-md font-medium transition-colors"
     >
-      <div
-        class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 font-bold text-white shadow-sm"
-      >
-        F
+      <div class="flex size-10 shrink-0 p-2 items-center justify-center">
+        <img src="/src/assets/img/fintrack-logo-notext.png" />
       </div>
       <span
         class="truncate text-lg font-semibold tracking-tight text-gray-900 transition-opacity duration-200"
