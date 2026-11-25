@@ -144,14 +144,14 @@ async function submit() {
         />
       </div>
 
-      <p class="rounded-lg bg-gray-50 px-3.5 py-2.5 text-xs text-gray-500">
+      <p class="rounded-lg border border-white/8 bg-white/[0.03] px-3.5 py-2.5 text-xs leading-relaxed text-zinc-400">
         El gasto se calcula automáticamente a partir de las transacciones de esa
         categoría y mes.
       </p>
 
       <div
         v-if="submitError"
-        class="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+        class="flex items-start gap-2 rounded-lg border border-red-400/25 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-200"
         role="alert"
       >
         <ExclamationTriangleIcon class="mt-0.5 size-4 shrink-0" />

@@ -238,7 +238,7 @@ onMounted(async () => {
       <template v-else-if="transactionsStore.filtered.length">
         <!-- Tabla escritorio -->
         <div class="hidden md:block">
-          <table class="min-w-full divide-y divide-gray-100">
+          <table class="min-w-full divide-y divide-gray-700">
             <thead class="bg-gray-50/70">
               <tr>
                 <th class="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Fecha</th>
@@ -249,11 +249,11 @@ onMounted(async () => {
                 <th class="px-5 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500">Acciones</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100">
+            <tbody class="divide-y divide-gray-700">
               <tr
                 v-for="{ transaction, category } in paginatedView"
                 :key="transaction.id"
-                class="transition-colors hover:bg-gray-50/70"
+                class="transition-colors hover:bg-white/[0.04]"
               >
                 <td class="whitespace-nowrap px-5 py-3.5 text-sm text-gray-500">
                   {{ formatDate(transaction.date) }}
@@ -323,11 +323,11 @@ onMounted(async () => {
         </div>
 
         <!-- Tarjetas móvil -->
-        <ul class="divide-y divide-gray-100 md:hidden">
+        <ul class="divide-y divide-gray-700 md:hidden">
           <li
             v-for="{ transaction, category } in paginatedView"
             :key="transaction.id"
-            class="px-4 py-4"
+            class="px-4 py-4 transition-colors hover:bg-white/[0.04]"
           >
             <div class="flex items-start gap-3">
               <CategoryIcon v-if="category" :category="category" size="md" />

@@ -253,7 +253,7 @@ onMounted(async () => {
             v-for="budget in budgetProgress"
             :key="budget.id"
             to="/budgets"
-            class="block rounded-xl px-3 py-3 transition-colors hover:bg-gray-50"
+            class="block rounded-xl px-3 py-3 transition-colors hover:bg-white/[0.04]"
           >
             <div class="flex items-center gap-3">
               <CategoryIcon v-if="budget.category" :category="budget.category" size="sm" />
@@ -331,7 +331,7 @@ onMounted(async () => {
             <li
               v-for="segment in investmentsStore.allocation"
               :key="segment.label"
-              class="flex items-center justify-between gap-3 text-sm"
+              class="-mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-white/[0.04]"
             >
               <span class="flex items-center gap-2 text-gray-600">
                 <span class="size-2.5 rounded-full" :style="{ backgroundColor: segment.color }" />
@@ -374,7 +374,7 @@ onMounted(async () => {
 
     <!-- Últimos movimientos -->
     <div class="mt-6 rounded-2xl border border-gray-200 bg-white shadow-sm">
-      <div class="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-4">
+      <div class="flex items-center justify-between gap-3 px-5 py-4">
         <div>
           <h2 class="text-sm font-semibold text-gray-900">Últimos movimientos</h2>
           <p class="mt-0.5 text-xs text-gray-500">Los movimientos más recientes del mes</p>
@@ -387,11 +387,11 @@ onMounted(async () => {
         </RouterLink>
       </div>
 
-      <ul v-if="recentView.length" class="divide-y divide-gray-100">
+      <ul v-if="recentView.length" >
         <li
           v-for="{ transaction, category } in recentView"
           :key="transaction.id"
-          class="flex items-center gap-3 px-5 py-3.5"
+          class="flex items-center gap-3 px-5 py-3.5 border-t border-gray-100 transition-colors hover:bg-white/4"
         >
           <CategoryIcon v-if="category" :category="category" size="md" />
           <div class="min-w-0 flex-1">

@@ -27,12 +27,16 @@ const emit = defineEmits<{ confirm: [] }>();
   <AppModal v-model="open" :title="title" size="sm">
     <div class="flex gap-4">
       <span
-        class="flex size-10 shrink-0 items-center justify-center rounded-full"
-        :class="danger ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-600'"
+        class="flex size-10 shrink-0 items-center justify-center rounded-full ring-1 ring-inset"
+        :class="
+          danger
+            ? 'bg-red-500/10 text-red-300 ring-red-400/20'
+            : 'bg-amber-500/10 text-amber-300 ring-amber-400/20'
+        "
       >
         <ExclamationTriangleIcon class="size-5" />
       </span>
-      <p class="pt-1.5 text-sm text-gray-600">{{ message }}</p>
+      <p class="pt-1.5 text-sm leading-relaxed text-zinc-300">{{ message }}</p>
     </div>
 
     <template #footer>

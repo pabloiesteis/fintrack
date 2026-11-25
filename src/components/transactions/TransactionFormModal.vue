@@ -156,15 +156,15 @@ async function submit() {
     <form id="transaction-form" class="space-y-4" @submit.prevent="submit">
       <!-- Tipo -->
       <div>
-        <p class="mb-1.5 text-sm font-medium text-gray-700">Tipo</p>
+        <p class="mb-1.5 text-sm font-medium text-zinc-300">Tipo</p>
         <div class="grid grid-cols-2 gap-2">
           <button
             type="button"
             class="rounded-lg border px-3 py-2 text-sm font-medium transition-colors"
             :class="
               form.type === 'expense'
-                ? 'border-rose-300 bg-rose-50 text-rose-700'
-                : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+                ? 'border-rose-400/40 bg-rose-500/10 text-rose-200'
+                : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-200'
             "
             @click="form.type = 'expense'"
           >
@@ -175,8 +175,8 @@ async function submit() {
             class="rounded-lg border px-3 py-2 text-sm font-medium transition-colors"
             :class="
               form.type === 'income'
-                ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
-                : 'border-gray-300 bg-white text-gray-600 hover:bg-gray-50'
+                ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200'
+                : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-200'
             "
             @click="form.type = 'income'"
           >
@@ -234,7 +234,7 @@ async function submit() {
 
       <div
         v-if="submitError"
-        class="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+        class="flex items-start gap-2 rounded-lg border border-red-400/25 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-200"
         role="alert"
       >
         <ExclamationTriangleIcon class="mt-0.5 size-4 shrink-0" />

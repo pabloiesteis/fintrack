@@ -34,7 +34,7 @@ const uid = useId();
 
 <template>
   <div>
-    <label v-if="label" :for="uid" class="mb-1.5 block text-sm font-medium text-gray-700">
+    <label v-if="label" :for="uid" class="mb-1.5 block text-sm font-medium text-zinc-300">
       {{ label }}
       <span v-if="required" class="text-red-500">*</span>
     </label>
@@ -45,11 +45,11 @@ const uid = useId();
         :required="required"
         :disabled="disabled"
         :aria-invalid="error ? 'true' : undefined"
-        class="w-full appearance-none rounded-lg border bg-white px-3.5 py-2.5 pr-10 text-sm text-gray-900 shadow-sm outline-none transition focus:ring-2 disabled:cursor-not-allowed disabled:bg-gray-50 disabled:text-gray-500"
+        class="w-full appearance-none rounded-lg border border-white/10 bg-[#0f0f17] px-3.5 py-2.5 pr-10 text-sm text-zinc-100 shadow-sm outline-none transition focus:ring-2 disabled:cursor-not-allowed disabled:bg-white/[0.03] disabled:text-zinc-500"
         :class="
           error
-            ? 'border-red-300 focus:border-red-500 focus:ring-red-100'
-            : 'border-gray-300 focus:border-indigo-500 focus:ring-indigo-100'
+            ? 'border-red-400/40 focus:border-red-400 focus:ring-red-400/20'
+            : 'focus:border-indigo-400/60 focus:ring-indigo-400/20'
         "
       >
         <option :value="null" disabled>{{ placeholder }}</option>
@@ -58,10 +58,10 @@ const uid = useId();
         </option>
       </select>
       <ChevronDownIcon
-        class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-gray-400"
+        class="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-zinc-400"
       />
     </div>
-    <p v-if="error" class="mt-1.5 text-xs text-red-600">{{ error }}</p>
-    <p v-else-if="hint" class="mt-1.5 text-xs text-gray-500">{{ hint }}</p>
+    <p v-if="error" class="mt-1.5 text-xs text-red-300">{{ error }}</p>
+    <p v-else-if="hint" class="mt-1.5 text-xs text-zinc-500">{{ hint }}</p>
   </div>
 </template>

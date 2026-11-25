@@ -63,7 +63,7 @@ onBeforeUnmount(() => {
     <Transition name="modal">
       <div
         v-if="open"
-        class="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6"
+        class="dark-app fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6"
         role="dialog"
         aria-modal="true"
         :aria-label="title"
@@ -71,10 +71,10 @@ onBeforeUnmount(() => {
         <div class="absolute inset-0 bg-black/65 backdrop-blur-sm" @click="onBackdrop" />
 
         <div
-          class="modal-panel relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-white/10 bg-[#141420] shadow-2xl sm:rounded-2xl"
+          class="modal-panel relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-white/10 bg-[#141420] text-zinc-200 shadow-2xl sm:rounded-2xl"
           :class="sizeClasses[size]"
         >
-          <div class="flex items-start justify-between gap-4 border-b border-white/8 px-5 py-4 sm:px-6">
+          <div class="flex items-start justify-between gap-4 border-b border-white/8 bg-white/[0.02] px-5 py-4 sm:px-6">
             <div>
               <h2 class="text-base font-semibold text-zinc-100">{{ title }}</h2>
               <p v-if="description" class="mt-0.5 text-sm text-zinc-400">

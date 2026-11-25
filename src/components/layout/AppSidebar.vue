@@ -44,7 +44,7 @@ function handleLogout() {
   <aside
     class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-white/8 bg-[#0d0d14]/95 backdrop-blur-xl transition-all duration-300 md:static md:translate-x-0"
     :class="
-      props.isOpen ? 'translate-x-0 md:w-64' : '-translate-x-full md:w-20'
+      props.isOpen ? 'translate-x-0 md:w-60' : '-translate-x-full md:w-20'
     "
   >
     <!-- Logo -->
@@ -55,8 +55,8 @@ function handleLogout() {
         <img src="/src/assets/img/fintrack-logo-notext.png" class="size-6 object-contain" />
       </div>
       <span
-        class="truncate text-base font-semibold tracking-[0.2em] text-zinc-100 transition-opacity duration-200"
-        :class="props.isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'"
+        class="truncate text-base font-semibold tracking-[0.2em] text-zinc-100 transition-[max-width,opacity] duration-200"
+        :class="props.isOpen ? 'max-w-full opacity-100' : 'pointer-events-none max-w-0 opacity-0'"
       >
         FINTRACK
       </span>
@@ -75,7 +75,7 @@ function handleLogout() {
         :key="item.path"
         :to="item.path"
         :title="props.isOpen ? undefined : item.name"
-        class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors"
+        class="flex items-center gap-5 rounded-xl px-4.5 py-2.5 text-sm font-medium transition-colors"
         :class="
           isActive(item.path)
             ? 'bg-indigo-500/14 text-indigo-300 ring-1 ring-inset ring-indigo-400/20'
@@ -85,8 +85,8 @@ function handleLogout() {
       >
         <component :is="item.icon" class="size-5 shrink-0" />
         <span
-          class="truncate whitespace-nowrap transition-opacity duration-200"
-          :class="props.isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'"
+          class="truncate whitespace-nowrap transition-[max-width,opacity] duration-200"
+          :class="props.isOpen ? 'max-w-full opacity-100' : 'pointer-events-none max-w-0 opacity-0'"
         >
           {{ item.name }}
         </span>
@@ -97,7 +97,7 @@ function handleLogout() {
     <div class="border-t border-white/8 p-3">
       <div
         v-if="props.isOpen"
-        class="mb-2 flex items-center gap-3 rounded-xl bg-white/[0.03] px-3 py-2.5 ring-1 ring-inset ring-white/6"
+        class="mb-2 flex items-center gap-3 rounded-xl bg-white/3 px-3 py-2.5 ring-1 ring-inset ring-white/6"
       >
         <span
           class="flex size-8 shrink-0 items-center justify-center rounded-full bg-indigo-500/15 text-xs font-semibold text-indigo-300"
@@ -122,8 +122,8 @@ function handleLogout() {
       >
         <ArrowLeftOnRectangleIcon class="size-5 shrink-0" />
         <span
-          class="truncate whitespace-nowrap transition-opacity duration-200"
-          :class="props.isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'"
+          class="truncate whitespace-nowrap transition-[max-width,opacity] duration-200"
+          :class="props.isOpen ? 'max-w-full opacity-100' : 'pointer-events-none max-w-0 opacity-0'"
         >
           Cerrar sesión
         </span>

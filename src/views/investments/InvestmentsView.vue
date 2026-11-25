@@ -185,8 +185,8 @@ onMounted(async () => {
 
     <div class="mt-6 grid gap-6 xl:grid-cols-3">
       <!-- Posiciones -->
-      <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm xl:col-span-2">
-        <div class="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+      <div class="overflow-hidden rounded-2xl border border-gray-200 shadow-sm xl:col-span-2">
+        <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
           <h2 class="text-sm font-semibold text-gray-900">Posiciones</h2>
           <span class="text-xs text-gray-500">{{ rows.length }} activos</span>
         </div>
@@ -201,7 +201,7 @@ onMounted(async () => {
 
         <template v-else-if="rows.length">
           <div class="hidden overflow-x-auto md:block">
-            <table class="min-w-full divide-y divide-gray-100">
+            <table class="min-w-full divide-y divide-white/8">
               <thead class="bg-gray-50/70">
                 <tr>
                   <th class="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Activo</th>
@@ -214,11 +214,11 @@ onMounted(async () => {
                   <th class="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500">Acciones</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-gray-100">
+              <tbody class="divide-y divide-white/8">
                 <tr
                   v-for="item in rows"
                   :key="item.id"
-                  class="transition-colors hover:bg-gray-50/70"
+                  class="transition-colors hover:bg-white/4 border-t border-gray-100"
                 >
                   <td class="px-5 py-3.5">
                     <div class="flex items-center gap-3">
@@ -294,8 +294,12 @@ onMounted(async () => {
           </div>
 
           <!-- Tarjetas móvil -->
-          <ul class="divide-y divide-gray-100 md:hidden">
-            <li v-for="item in rows" :key="item.id" class="px-4 py-4">
+          <ul class="divide-y divide-white/8 md:hidden">
+            <li
+              v-for="item in rows"
+              :key="item.id"
+              class="px-4 py-4 transition-colors hover:bg-white/4"
+            >
               <div class="flex items-start justify-between gap-3">
                 <div class="flex min-w-0 items-center gap-3">
                   <span
