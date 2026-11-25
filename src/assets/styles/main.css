@@ -3,3 +3,62 @@
 @import "./variables.css";
 @import "./base.css";
 @import "./utilities.css";
+
+@theme {
+  --font-sans: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* Dark fintech overrides for existing utility-heavy components */
+.dark-app .bg-white,
+.dark-app .bg-gray-50,
+.dark-app .bg-gray-50\/70,
+.dark-app .bg-white\/15 {
+  background-color: var(--color-card) !important;
+}
+.dark-app .bg-gray-100 { background-color: rgba(255,255,255,0.06) !important; }
+.dark-app .bg-gray-900\/40 { background-color: rgba(0,0,0,0.62) !important; }
+.dark-app .bg-indigo-50, .dark-app .bg-indigo-50\/70 { background-color: rgba(129,140,248,0.12) !important; }
+.dark-app .bg-red-50 { background-color: rgba(248,113,113,0.1) !important; }
+.dark-app .bg-emerald-50 { background-color: rgba(52,211,153,0.1) !important; }
+.dark-app .bg-amber-50 { background-color: rgba(251,191,36,0.1) !important; }
+.dark-app .bg-rose-50 { background-color: rgba(251,113,133,0.1) !important; }
+.dark-app .bg-violet-50 { background-color: rgba(167,139,250,0.1) !important; }
+.dark-app .bg-sky-50 { background-color: rgba(56,189,248,0.1) !important; }
+.dark-app .bg-blue-50 { background-color: rgba(96,165,250,0.1) !important; }
+
+.dark-app .text-gray-900, .dark-app .text-gray-800, .dark-app .text-gray-700 { color: var(--color-text) !important; }
+.dark-app .text-gray-600, .dark-app .text-gray-500 { color: var(--color-text-muted) !important; }
+.dark-app .text-gray-400 { color: var(--color-text-dim) !important; }
+.dark-app .text-indigo-700, .dark-app .text-indigo-600 { color: #a5b4fc !important; }
+.dark-app .text-red-700, .dark-app .text-red-600 { color: #fca5a5 !important; }
+.dark-app .text-emerald-700, .dark-app .text-emerald-600 { color: #6ee7b7 !important; }
+.dark-app .text-amber-700, .dark-app .text-amber-600 { color: #fcd34d !important; }
+.dark-app .text-rose-700, .dark-app .text-rose-600 { color: #fda4af !important; }
+
+.dark-app .border-gray-200, .dark-app .border-gray-100, .dark-app .border-gray-300 { border-color: var(--color-border) !important; }
+.dark-app .border-indigo-100, .dark-app .border-indigo-200 { border-color: rgba(129,140,248,0.22) !important; }
+.dark-app .border-red-200 { border-color: rgba(248,113,113,0.22) !important; }
+.dark-app .border-amber-200 { border-color: rgba(251,191,36,0.22) !important; }
+
+.dark-app .shadow-sm, .dark-app .shadow-lg, .dark-app .shadow-2xl { box-shadow: 0 0 0 1px rgba(255,255,255,0.03), 0 16px 40px rgba(0,0,0,0.35) !important; }
+.dark-app .hover\:bg-gray-50:hover, .dark-app .hover\:bg-gray-100:hover { background-color: rgba(255,255,255,0.06) !important; }
+.dark-app .hover\:text-gray-900:hover, .dark-app .hover\:text-gray-700:hover { color: var(--color-text) !important; }
+.dark-app .divide-gray-100 > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-border) !important; }
+.dark-app .ring-gray-200, .dark-app .ring-amber-200 { --tw-ring-color: rgba(255,255,255,0.12) !important; }
+
+.dark-app input, .dark-app select, .dark-app textarea {
+  background-color: #0f0f17 !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border-strong) !important;
+}
+.dark-app input::placeholder, .dark-app textarea::placeholder { color: #6b7280 !important; }
+.dark-app input:focus, .dark-app select:focus, .dark-app textarea:focus {
+  border-color: rgba(129,140,248,0.55) !important;
+  --tw-ring-color: rgba(129,140,248,0.18) !important;
+}
+.dark-app .bg-white.p-5.shadow-sm, .dark-app .bg-white.p-6.shadow-sm, .dark-app .rounded-2xl.border.bg-white {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent 30%), var(--color-card) !important;
+}
+.dark-app .bg-indigo-600 { background-color: #6366f1 !important; }
+.dark-app .hover\:bg-indigo-700:hover { background-color: #818cf8 !important; }

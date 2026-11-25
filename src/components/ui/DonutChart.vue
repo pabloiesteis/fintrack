@@ -64,7 +64,7 @@ const segments = computed(() => {
           cy="60"
           :r="radius"
           fill="none"
-          stroke="#f3f4f6"
+          stroke="rgba(255,255,255,0.08)"
           :stroke-width="thickness"
         />
         <circle

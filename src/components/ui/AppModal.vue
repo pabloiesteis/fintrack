@@ -68,22 +68,22 @@ onBeforeUnmount(() => {
         aria-modal="true"
         :aria-label="title"
       >
-        <div class="absolute inset-0 bg-gray-900/50 backdrop-blur-sm" @click="onBackdrop" />
+        <div class="absolute inset-0 bg-black/65 backdrop-blur-sm" @click="onBackdrop" />
 
         <div
-          class="modal-panel relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-gray-200 bg-white shadow-2xl sm:rounded-2xl"
+          class="modal-panel relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-white/10 bg-[#141420] shadow-2xl sm:rounded-2xl"
           :class="sizeClasses[size]"
         >
-          <div class="flex items-start justify-between gap-4 border-b border-gray-100 px-5 py-4 sm:px-6">
+          <div class="flex items-start justify-between gap-4 border-b border-white/8 px-5 py-4 sm:px-6">
             <div>
-              <h2 class="text-base font-semibold text-gray-900">{{ title }}</h2>
-              <p v-if="description" class="mt-0.5 text-sm text-gray-500">
+              <h2 class="text-base font-semibold text-zinc-100">{{ title }}</h2>
+              <p v-if="description" class="mt-0.5 text-sm text-zinc-400">
                 {{ description }}
               </p>
             </div>
             <button
               type="button"
-              class="rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+              class="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-white/5 hover:text-zinc-200"
               aria-label="Cerrar"
               @click="close"
             >
@@ -97,7 +97,7 @@ onBeforeUnmount(() => {
 
           <div
             v-if="$slots.footer"
-            class="flex flex-col-reverse gap-2 border-t border-gray-100 bg-gray-50/70 px-5 py-4 sm:flex-row sm:justify-end sm:px-6"
+            class="flex flex-col-reverse gap-2 border-t border-white/8 bg-white/[0.02] px-5 py-4 sm:flex-row sm:justify-end sm:px-6"
           >
             <slot name="footer" />
           </div>

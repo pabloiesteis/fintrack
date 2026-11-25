@@ -10,9 +10,9 @@ import { useToast, type ToastType } from "@/composables/useToast";
 const { toasts, dismiss } = useToast();
 
 const styles: Record<ToastType, { wrapper: string; icon: string }> = {
-  success: { wrapper: "border-emerald-200 bg-white", icon: "text-emerald-500" },
-  error: { wrapper: "border-red-200 bg-white", icon: "text-red-500" },
-  info: { wrapper: "border-indigo-200 bg-white", icon: "text-indigo-500" },
+  success: { wrapper: "border-emerald-400/20 bg-[#141420]", icon: "text-emerald-400" },
+  error: { wrapper: "border-red-400/20 bg-[#141420]", icon: "text-red-400" },
+  info: { wrapper: "border-indigo-400/20 bg-[#141420]", icon: "text-indigo-400" },
 };
 </script>
 
@@ -43,10 +43,10 @@ const styles: Record<ToastType, { wrapper: string; icon: string }> = {
           class="mt-0.5 size-5 shrink-0"
           :class="styles[toast.type].icon"
         />
-        <p class="min-w-0 flex-1 text-sm text-gray-700">{{ toast.message }}</p>
+        <p class="min-w-0 flex-1 text-sm text-zinc-200">{{ toast.message }}</p>
         <button
           type="button"
-          class="rounded p-0.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+          class="rounded p-0.5 text-zinc-500 transition-colors hover:bg-white/5 hover:text-zinc-200"
           aria-label="Cerrar aviso"
           @click="dismiss(toast.id)"
         >

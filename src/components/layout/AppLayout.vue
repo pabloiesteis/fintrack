@@ -18,17 +18,17 @@ function closeSidebar() {
 </script>
 
 <template>
-  <div class="flex h-screen overflow-hidden bg-gray-50 text-gray-800">
+  <div class="flex h-screen overflow-hidden bg-[#09090f] text-zinc-100">
     <AppSidebar :is-open="isSidebarOpen" @close="closeSidebar" />
 
     <div
       v-if="isSidebarOpen"
-      class="fixed inset-0 z-30 bg-gray-900/40 backdrop-blur-[1px] md:hidden"
+      class="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm md:hidden"
       aria-hidden="true"
       @click="closeSidebar"
     />
 
-    <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+    <div class="flex min-w-0 flex-1 flex-col overflow-hidden bg-[radial-gradient(circle_at_top,rgba(129,140,248,0.08),transparent_35%),linear-gradient(180deg,#0b0b12_0%,#09090f_100%)]">
       <AppNavbar @toggle-sidebar="toggleSidebar" />
 
       <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">

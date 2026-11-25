@@ -33,7 +33,7 @@ const barClass = computed(() => toneClasses[effectiveTone.value as Exclude<Tone,
 
 <template>
   <div
-    class="w-full overflow-hidden rounded-full bg-gray-100"
+    class="w-full overflow-hidden rounded-full bg-white/8"
     :class="size === 'sm' ? 'h-1.5' : 'h-2.5'"
     role="progressbar"
     :aria-valuenow="Math.round(value)"

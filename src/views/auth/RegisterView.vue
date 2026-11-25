@@ -1,4 +1,4 @@
-<script setup lang="ts">
+﻿<script setup lang="ts">
 import { ref } from "vue";
 import { useRouter } from "vue-router";
 import {
@@ -42,7 +42,7 @@ async function handleRegister() {
   <AuthLayout title="Crear cuenta" subtitle="Empieza a gestionar tus finanzas">
     <form class="space-y-4" @submit.prevent="handleRegister">
       <div>
-        <label for="register-name" class="mb-1.5 block text-sm font-medium text-gray-700">
+        <label for="register-name" class="mb-1.5 block text-sm font-medium text-zinc-300">
           Nombre
         </label>
         <input
@@ -52,12 +52,12 @@ async function handleRegister() {
           required
           autocomplete="name"
           placeholder="Tu nombre"
-          class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+          class="w-full rounded-lg border border-white/10 bg-[#0f0f17] px-3.5 py-2.5 text-sm text-zinc-100 shadow-sm outline-none transition placeholder:text-zinc-500 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20"
         />
       </div>
 
       <div>
-        <label for="register-email" class="mb-1.5 block text-sm font-medium text-gray-700">
+        <label for="register-email" class="mb-1.5 block text-sm font-medium text-zinc-300">
           Email
         </label>
         <input
@@ -67,14 +67,14 @@ async function handleRegister() {
           required
           autocomplete="email"
           placeholder="tu@email.com"
-          class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+          class="w-full rounded-lg border border-white/10 bg-[#0f0f17] px-3.5 py-2.5 text-sm text-zinc-100 shadow-sm outline-none transition placeholder:text-zinc-500 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20"
         />
       </div>
 
       <div>
         <label
           for="register-password"
-          class="mb-1.5 block text-sm font-medium text-gray-700"
+          class="mb-1.5 block text-sm font-medium text-zinc-300"
         >
           Contraseña
         </label>
@@ -87,11 +87,11 @@ async function handleRegister() {
             minlength="6"
             autocomplete="new-password"
             placeholder="Mínimo 6 caracteres"
-            class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 pr-11 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            class="w-full rounded-lg border border-white/10 bg-[#0f0f17] px-3.5 py-2.5 pr-11 text-sm text-zinc-100 shadow-sm outline-none transition placeholder:text-zinc-500 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20"
           />
           <button
             type="button"
-            class="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-600"
+            class="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-zinc-500 transition-colors hover:bg-white/5 hover:text-zinc-300"
             :aria-label="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
             @click="showPassword = !showPassword"
           >
@@ -104,7 +104,7 @@ async function handleRegister() {
       <div>
         <label
           for="register-confirm"
-          class="mb-1.5 block text-sm font-medium text-gray-700"
+          class="mb-1.5 block text-sm font-medium text-zinc-300"
         >
           Repetir contraseña
         </label>
@@ -116,13 +116,13 @@ async function handleRegister() {
           minlength="6"
           autocomplete="new-password"
           placeholder="Repite la contraseña"
-          class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+          class="w-full rounded-lg border border-white/10 bg-[#0f0f17] px-3.5 py-2.5 text-sm text-zinc-100 shadow-sm outline-none transition placeholder:text-zinc-500 focus:border-indigo-400/60 focus:ring-2 focus:ring-indigo-500/20"
         />
       </div>
 
       <div
         v-if="error"
-        class="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700"
+        class="flex items-start gap-2 rounded-lg border border-red-400/20 bg-red-500/10 px-3.5 py-2.5 text-sm text-red-300"
         role="alert"
       >
         <ExclamationTriangleIcon class="mt-0.5 size-4 shrink-0" />
@@ -134,9 +134,9 @@ async function handleRegister() {
       </AppButton>
     </form>
 
-    <p class="mt-6 text-center text-sm text-gray-500">
+    <p class="mt-6 text-center text-sm text-zinc-400">
       ¿Ya tienes cuenta?
-      <RouterLink to="/login" class="font-medium text-indigo-600 hover:text-indigo-700">
+      <RouterLink to="/login" class="font-medium text-indigo-300 hover:text-indigo-200">
         Inicia sesión
       </RouterLink>
     </p>

@@ -1,15 +1,21 @@
-/* Variables principales */
+/* Variables principales - dark fintech */
 :root {
   /* Colores */
-  --color-primary: #4f46e5;
-  --color-primary-hover: #4338ca;
-  --color-bg: #f9fafb;
-  --color-card: #ffffff;
-  --color-text: #111827;
-  --color-text-muted: #6b7280;
-  --color-error: #dc2626;
-  --color-success: #16a34a;
-  --color-border: #e5e7eb;
+  --color-primary: #818cf8;
+  --color-primary-hover: #a5b4fc;
+  --color-primary-soft: rgba(129, 140, 248, 0.14);
+  --color-bg: #09090f;
+  --color-bg-elevated: #11111a;
+  --color-card: #141420;
+  --color-card-hover: #191927;
+  --color-text: #f4f4f5;
+  --color-text-muted: #9ca3af;
+  --color-text-dim: #6b7280;
+  --color-error: #f87171;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
 
   /* Espaciados */
   --space-xs: 0.25rem;
@@ -25,6 +31,6 @@
   --radius-full: 999px;
 
   /* Tipografía */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-    Arial, sans-serif;
+  --font-sans: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-display: "Space Grotesk", "IBM Plex Mono", system-ui, sans-serif;
 }

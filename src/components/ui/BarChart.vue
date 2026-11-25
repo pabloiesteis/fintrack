@@ -47,9 +47,9 @@ function barHeight(value: number): string {
       <div class="min-w-0 flex-1">
         <div class="relative" :style="{ height: `${height}px` }">
           <div class="absolute inset-0 flex flex-col justify-between">
-            <span class="border-t border-dashed border-gray-100" />
-            <span class="border-t border-dashed border-gray-100" />
-            <span class="border-t border-gray-100" />
+            <span class="border-t border-dashed border-white/8" />
+            <span class="border-t border-dashed border-white/8" />
+            <span class="border-t border-white/10" />
           </div>
 
           <div class="absolute inset-0 flex items-end justify-around gap-2">
@@ -70,11 +70,11 @@ function barHeight(value: number): string {
               />
 
               <div
-                class="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden w-max -translate-x-1/2 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-[11px] shadow-lg group-hover:block"
+                class="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden w-max -translate-x-1/2 rounded-lg border border-white/10 bg-[#181826] px-2.5 py-1.5 text-[11px] shadow-lg group-hover:block"
               >
-                <p class="font-medium text-gray-900">{{ point.label }}</p>
-                <p class="mt-0.5 text-indigo-600">+{{ formatCurrency(point.income) }}</p>
-                <p class="text-rose-500">−{{ formatCurrency(point.expense) }}</p>
+                <p class="font-medium text-zinc-100">{{ point.label }}</p>
+                <p class="mt-0.5 text-indigo-300">+{{ formatCurrency(point.income) }}</p>
+                <p class="text-rose-300">−{{ formatCurrency(point.expense) }}</p>
               </div>
             </div>
           </div>

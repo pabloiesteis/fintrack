@@ -42,23 +42,23 @@ function handleLogout() {
 
 <template>
   <aside
-    class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-gray-200 bg-white transition-all duration-300 md:static md:translate-x-0"
+    class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-white/8 bg-[#0d0d14]/95 backdrop-blur-xl transition-all duration-300 md:static md:translate-x-0"
     :class="
       props.isOpen ? 'translate-x-0 md:w-64' : '-translate-x-full md:w-20'
     "
   >
     <!-- Logo -->
     <div
-      class="flex h-16 shrink-0 items-center gap-3 border-b border-gray-200 px-5 text-md font-medium transition-colors"
+      class="flex h-16 shrink-0 items-center gap-3 border-b border-white/8 px-5 text-md font-medium"
     >
-      <div class="flex size-10 shrink-0 p-2 items-center justify-center">
-        <img src="/src/assets/img/fintrack-logo-notext.png" />
+      <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 ring-1 ring-indigo-400/20">
+        <img src="/src/assets/img/fintrack-logo-notext.png" class="size-6 object-contain" />
       </div>
       <span
-        class="truncate text-lg font-semibold tracking-tight text-gray-900 transition-opacity duration-200"
+        class="truncate text-base font-semibold tracking-[0.2em] text-zinc-100 transition-opacity duration-200"
         :class="props.isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'"
       >
-        FinTrack
+        FINTRACK
       </span>
     </div>
 
@@ -66,7 +66,7 @@ function handleLogout() {
     <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-5">
       <p
         v-if="props.isOpen"
-        class="mb-2 px-3 text-[12px] font-semibold uppercase tracking-wider text-gray-400"
+        class="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500"
       >
         Menú
       </p>
@@ -75,20 +75,18 @@ function handleLogout() {
         :key="item.path"
         :to="item.path"
         :title="props.isOpen ? undefined : item.name"
-        class="flex items-center gap-3 rounded-lg px-4.5 py-2.5 text-sm font-medium transition-colors"
+        class="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors"
         :class="
           isActive(item.path)
-            ? 'bg-indigo-50 text-indigo-700'
-            : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+            ? 'bg-indigo-500/14 text-indigo-300 ring-1 ring-inset ring-indigo-400/20'
+            : 'text-zinc-400 hover:bg-white/5 hover:text-zinc-100'
         "
         @click="emit('close')"
       >
         <component :is="item.icon" class="size-5 shrink-0" />
         <span
           class="truncate whitespace-nowrap transition-opacity duration-200"
-          :class="
-            props.isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
-          "
+          :class="props.isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'"
         >
           {{ item.name }}
         </span>
@@ -96,21 +94,21 @@ function handleLogout() {
     </nav>
 
     <!-- Usuario / logout -->
-    <div class="border-t border-gray-200 p-3">
+    <div class="border-t border-white/8 p-3">
       <div
         v-if="props.isOpen"
-        class="mb-2 flex items-center gap-3 rounded-lg bg-gray-50 px-3 py-2.5"
+        class="mb-2 flex items-center gap-3 rounded-xl bg-white/[0.03] px-3 py-2.5 ring-1 ring-inset ring-white/6"
       >
         <span
-          class="flex size-8 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700"
+          class="flex size-8 shrink-0 items-center justify-center rounded-full bg-indigo-500/15 text-xs font-semibold text-indigo-300"
         >
           {{ initials(authStore.user?.name) }}
         </span>
         <div class="min-w-0">
-          <p class="truncate text-sm font-medium text-gray-800">
+          <p class="truncate text-sm font-medium text-zinc-200">
             {{ authStore.user?.name }}
           </p>
-          <p class="truncate text-xs text-gray-500">
+          <p class="truncate text-xs text-zinc-500">
             {{ authStore.user?.email }}
           </p>
         </div>
@@ -118,16 +116,14 @@ function handleLogout() {
 
       <button
         type="button"
-        class="flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-red-50 hover:text-red-600"
+        class="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-zinc-400 transition-colors hover:bg-red-500/10 hover:text-red-300"
         :title="props.isOpen ? undefined : 'Cerrar sesión'"
         @click="handleLogout"
       >
         <ArrowLeftOnRectangleIcon class="size-5 shrink-0" />
         <span
           class="truncate whitespace-nowrap transition-opacity duration-200"
-          :class="
-            props.isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
-          "
+          :class="props.isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'"
         >
           Cerrar sesión
         </span>
