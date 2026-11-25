@@ -49,8 +49,16 @@ const segments = computed(() => {
 
 <template>
   <div class="flex flex-col items-center gap-6">
-    <div class="relative shrink-0" :style="{ width: `${size}px`, height: `${size}px` }">
-      <svg viewBox="0 0 120 120" class="size-full -rotate-90" role="img" aria-label="Distribución">
+    <div
+      class="relative shrink-0"
+      :style="{ width: `${size}px`, height: `${size}px` }"
+    >
+      <svg
+        viewBox="0 0 120 120"
+        class="size-full -rotate-90"
+        role="img"
+        aria-label="Distribución"
+      >
         <circle
           cx="60"
           cy="60"
@@ -72,14 +80,21 @@ const segments = computed(() => {
           :stroke-dashoffset="segment.dashoffset"
         />
       </svg>
-      <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+      <div
+        class="absolute inset-0 flex flex-col items-center justify-center text-center"
+      >
         <span v-if="centerValue" class="text-xl font-semibold text-gray-900">
           {{ centerValue }}
         </span>
-        <span v-if="centerLabel" class="mt-0.5 max-w-[100px] text-[11px] leading-tight text-gray-500">
+        <span
+          v-if="centerLabel"
+          class="mt-0.5 max-w-25 text-[11px] leading-tight text-gray-500"
+        >
           {{ centerLabel }}
         </span>
-        <span v-if="!centerValue && !centerLabel" class="text-sm text-gray-400">Sin datos</span>
+        <span v-if="!centerValue && !centerLabel" class="text-sm text-gray-400"
+          >Sin datos</span
+        >
       </div>
     </div>
 
@@ -90,12 +105,19 @@ const segments = computed(() => {
         class="flex items-center justify-between gap-3 text-sm"
       >
         <span class="flex min-w-0 items-center gap-2">
-          <span class="size-2.5 shrink-0 rounded-full" :style="{ backgroundColor: segment.color }" />
+          <span
+            class="size-2.5 shrink-0 rounded-full"
+            :style="{ backgroundColor: segment.color }"
+          />
           <span class="truncate text-gray-600">{{ segment.label }}</span>
         </span>
         <span class="shrink-0 text-right">
-          <span class="font-medium text-gray-900">{{ formatCurrency(segment.value) }}</span>
-          <span class="ml-1.5 text-xs text-gray-400">{{ formatPercent(segment.percent) }}</span>
+          <span class="font-medium text-gray-900">{{
+            formatCurrency(segment.value)
+          }}</span>
+          <span class="ml-1.5 text-xs text-gray-400">{{
+            formatPercent(segment.percent)
+          }}</span>
         </span>
       </li>
       <li v-if="!segments.length" class="text-sm text-gray-500">

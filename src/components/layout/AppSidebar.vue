@@ -28,8 +28,9 @@ const menuItems = [
   { name: "Inversiones", path: "/investments", icon: CurrencyDollarIcon },
 ];
 
-const isActive = computed(() => (path: string) =>
-  path === "/" ? route.path === "/" : route.path.startsWith(path),
+const isActive = computed(
+  () => (path: string) =>
+    path === "/" ? route.path === "/" : route.path.startsWith(path),
 );
 
 function handleLogout() {
@@ -42,12 +43,16 @@ function handleLogout() {
 <template>
   <aside
     class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-gray-200 bg-white transition-all duration-300 md:static md:translate-x-0"
-    :class="props.isOpen ? 'translate-x-0 md:w-64' : '-translate-x-full md:w-20'"
+    :class="
+      props.isOpen ? 'translate-x-0 md:w-64' : '-translate-x-full md:w-20'
+    "
   >
     <!-- Logo -->
-    <div class="flex h-16 shrink-0 items-center gap-3 border-b border-gray-200 px-5">
+    <div
+      class="flex h-16 shrink-0 items-center gap-3 border-b border-gray-200 px-5 text-md font-medium transition-colors"
+    >
       <div
-        class="flex size-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 font-bold text-white shadow-sm"
+        class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-indigo-600 font-bold text-white shadow-sm"
       >
         F
       </div>
@@ -63,7 +68,7 @@ function handleLogout() {
     <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-5">
       <p
         v-if="props.isOpen"
-        class="mb-2 px-3 text-[11px] font-semibold uppercase tracking-wider text-gray-400"
+        class="mb-2 px-3 text-[12px] font-semibold uppercase tracking-wider text-gray-400"
       >
         Menú
       </p>
@@ -72,7 +77,7 @@ function handleLogout() {
         :key="item.path"
         :to="item.path"
         :title="props.isOpen ? undefined : item.name"
-        class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors"
+        class="flex items-center gap-3 rounded-lg px-4.5 py-2.5 text-sm font-medium transition-colors"
         :class="
           isActive(item.path)
             ? 'bg-indigo-50 text-indigo-700'
@@ -83,7 +88,9 @@ function handleLogout() {
         <component :is="item.icon" class="size-5 shrink-0" />
         <span
           class="truncate whitespace-nowrap transition-opacity duration-200"
-          :class="props.isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'"
+          :class="
+            props.isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+          "
         >
           {{ item.name }}
         </span>
@@ -105,20 +112,24 @@ function handleLogout() {
           <p class="truncate text-sm font-medium text-gray-800">
             {{ authStore.user?.name }}
           </p>
-          <p class="truncate text-xs text-gray-500">{{ authStore.user?.email }}</p>
+          <p class="truncate text-xs text-gray-500">
+            {{ authStore.user?.email }}
+          </p>
         </div>
       </div>
 
       <button
         type="button"
-        class="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-red-50 hover:text-red-600"
+        class="flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-red-50 hover:text-red-600"
         :title="props.isOpen ? undefined : 'Cerrar sesión'"
         @click="handleLogout"
       >
         <ArrowLeftOnRectangleIcon class="size-5 shrink-0" />
         <span
           class="truncate whitespace-nowrap transition-opacity duration-200"
-          :class="props.isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'"
+          :class="
+            props.isOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+          "
         >
           Cerrar sesión
         </span>

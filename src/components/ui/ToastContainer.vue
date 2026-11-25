@@ -18,7 +18,7 @@ const styles: Record<ToastType, { wrapper: string; icon: string }> = {
 
 <template>
   <div
-    class="pointer-events-none fixed inset-x-4 top-4 z-[70] flex flex-col items-end gap-2 sm:inset-x-auto sm:right-6 sm:top-6"
+    class="pointer-events-none fixed inset-x-4 top-4 z-70 flex flex-col items-end gap-2 sm:inset-x-auto sm:right-6 sm:top-6"
     aria-live="polite"
   >
     <TransitionGroup name="toast">

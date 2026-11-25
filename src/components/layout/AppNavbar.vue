@@ -47,7 +47,9 @@ const today = new Date().toLocaleDateString("es-ES", {
         Modo demo
       </span>
 
-      <span class="hidden text-xs capitalize text-gray-400 lg:block">{{ today }}</span>
+      <span class="hidden text-xs capitalize text-gray-400 lg:block">{{
+        today
+      }}</span>
 
       <div class="flex items-center gap-2.5">
         <span
@@ -56,10 +58,10 @@ const today = new Date().toLocaleDateString("es-ES", {
           {{ initials(authStore.user?.name) }}
         </span>
         <div class="hidden min-w-0 sm:block">
-          <p class="max-w-[160px] truncate text-sm font-medium text-gray-800">
+          <p class="max-w-40 truncate text-sm font-medium text-gray-800">
             {{ authStore.user?.name }}
           </p>
-          <p class="max-w-[160px] truncate text-xs text-gray-500">
+          <p class="max-w-40 truncate text-xs text-gray-500">
             {{ authStore.user?.email }}
           </p>
         </div>
