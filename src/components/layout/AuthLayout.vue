@@ -28,7 +28,7 @@ const features = [
       class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.22),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(16,185,129,0.08),transparent_22%),linear-gradient(180deg,#10101a_0%,#09090f_55%,#07070c_100%)]"
     />
     <div
-      class="pointer-events-none absolute inset-0 opacity-[0.08] [bg-[linear-gradient(rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)]),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)] [background-size:32px_32px]"
+      class="pointer-events-none absolute inset-0 opacity-[0.08] [bg-[linear-gradient(rgba(255,255,255,0.12)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)]),linear-gradient(90deg,rgba(255,255,255,0.12)_1px,transparent_1px)] [bg-size:32px_32px]"
     />
 
     <div
@@ -83,7 +83,7 @@ const features = [
               <li
                 v-for="feature in features"
                 :key="feature.text"
-                class="flex items-center gap-3 rounded-xl border border-white/6 bg-white/[0.02] px-4 py-3 text-sm text-zinc-300"
+                class="flex items-center gap-3 rounded-xl border border-white/6 bg-white/2 px-4 py-3 text-sm text-zinc-300"
               >
                 <span
                   class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-indigo-500/12 text-indigo-300 ring-1 ring-inset ring-indigo-400/20"
