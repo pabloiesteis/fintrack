@@ -52,7 +52,9 @@ const previousTotals = computed(() =>
 );
 
 const savingsRate = computed(() =>
-  totals.value.income > 0 ? (totals.value.balance / totals.value.income) * 100 : 0,
+  totals.value.income > 0
+    ? (totals.value.balance / totals.value.income) * 100
+    : 0,
 );
 
 function delta(current: number, previous: number): number {
@@ -60,8 +62,12 @@ function delta(current: number, previous: number): number {
   return ((current - previous) / previous) * 100;
 }
 
-const incomeDelta = computed(() => delta(totals.value.income, previousTotals.value.income));
-const expenseDelta = computed(() => delta(totals.value.expense, previousTotals.value.expense));
+const incomeDelta = computed(() =>
+  delta(totals.value.income, previousTotals.value.income),
+);
+const expenseDelta = computed(() =>
+  delta(totals.value.expense, previousTotals.value.expense),
+);
 
 function trendOf(value: number): "up" | "down" | "neutral" {
   if (value > 0.05) return "up";
@@ -196,10 +202,14 @@ onMounted(async () => {
 
     <!-- Gráficos -->
     <div class="mt-6 grid gap-6 xl:grid-cols-3">
-      <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm xl:col-span-2">
+      <div
+        class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm xl:col-span-2"
+      >
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h2 class="text-sm font-semibold text-gray-900">Ingresos vs. gastos</h2>
+            <h2 class="text-sm font-semibold text-gray-900">
+              Ingresos vs. gastos
+            </h2>
             <p class="mt-0.5 text-xs text-gray-500">Últimos 6 meses</p>
           </div>
           <ChartBarIcon class="size-5 text-gray-300" />
@@ -212,8 +222,12 @@ onMounted(async () => {
       <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h2 class="text-sm font-semibold text-gray-900">Gastos por categoría</h2>
-            <p class="mt-0.5 text-xs capitalize text-gray-500">{{ monthLabel }}</p>
+            <h2 class="text-sm font-semibold text-gray-900">
+              Gastos por categoría
+            </h2>
+            <p class="mt-0.5 text-xs capitalize text-gray-500">
+              {{ monthLabel }}
+            </p>
           </div>
           <ChartPieIcon class="size-5 text-gray-300" />
         </div>
@@ -231,7 +245,9 @@ onMounted(async () => {
 
     <!-- Presupuestos y cartera -->
     <div class="mt-6 grid gap-6 xl:grid-cols-3">
-      <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm xl:col-span-2">
+      <div
+        class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm xl:col-span-2"
+      >
         <div class="flex items-center justify-between gap-3">
           <div>
             <h2 class="text-sm font-semibold text-gray-900">Presupuestos</h2>
@@ -253,10 +269,14 @@ onMounted(async () => {
             v-for="budget in budgetProgress"
             :key="budget.id"
             to="/budgets"
-            class="block rounded-xl px-3 py-3 transition-colors hover:bg-white/[0.04]"
+            class="block rounded-xl px-3 py-3 transition-colors hover:bg-white/4"
           >
             <div class="flex items-center gap-3">
-              <CategoryIcon v-if="budget.category" :category="budget.category" size="sm" />
+              <CategoryIcon
+                v-if="budget.category"
+                :category="budget.category"
+                size="sm"
+              />
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-2">
                   <p class="truncate text-sm font-medium text-gray-800">
@@ -331,16 +351,23 @@ onMounted(async () => {
             <li
               v-for="segment in investmentsStore.allocation"
               :key="segment.label"
-              class="-mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-white/[0.04]"
+              class="-mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-white/4"
             >
               <span class="flex items-center gap-2 text-gray-600">
-                <span class="size-2.5 rounded-full" :style="{ backgroundColor: segment.color }" />
+                <span
+                  class="size-2.5 rounded-full"
+                  :style="{ backgroundColor: segment.color }"
+                />
                 {{ segment.label }}
               </span>
-              <span class="font-medium text-gray-900">{{ formatCurrency(segment.value) }}</span>
+              <span class="font-medium text-gray-900">{{
+                formatCurrency(segment.value)
+              }}</span>
             </li>
           </ul>
-          <div class="mt-4 flex items-center justify-between border-t border-gray-100 pt-3 text-sm">
+          <div
+            class="mt-4 flex items-center justify-between border-t border-gray-100 pt-3 text-sm"
+          >
             <span class="text-gray-500">Rentabilidad</span>
             <span
               class="inline-flex items-center gap-1 font-semibold"
@@ -376,8 +403,12 @@ onMounted(async () => {
     <div class="mt-6 rounded-2xl border border-gray-200 bg-white shadow-sm">
       <div class="flex items-center justify-between gap-3 px-5 py-4">
         <div>
-          <h2 class="text-sm font-semibold text-gray-900">Últimos movimientos</h2>
-          <p class="mt-0.5 text-xs text-gray-500">Los movimientos más recientes del mes</p>
+          <h2 class="text-sm font-semibold text-gray-900">
+            Últimos movimientos
+          </h2>
+          <p class="mt-0.5 text-xs text-gray-500">
+            Los movimientos más recientes del mes
+          </p>
         </div>
         <RouterLink
           to="/transactions"
@@ -387,7 +418,7 @@ onMounted(async () => {
         </RouterLink>
       </div>
 
-      <ul v-if="recentView.length" >
+      <ul v-if="recentView.length">
         <li
           v-for="{ transaction, category } in recentView"
           :key="transaction.id"
@@ -405,9 +436,14 @@ onMounted(async () => {
           </div>
           <p
             class="shrink-0 text-sm font-semibold"
-            :class="transaction.type === 'income' ? 'text-emerald-600' : 'text-rose-600'"
+            :class="
+              transaction.type === 'income'
+                ? 'text-emerald-600'
+                : 'text-rose-600'
+            "
           >
-            {{ transaction.type === "income" ? "+" : "−" }}{{ formatCurrency(transaction.amount) }}
+            {{ transaction.type === "income" ? "+" : "−"
+            }}{{ formatCurrency(transaction.amount) }}
           </p>
         </li>
       </ul>

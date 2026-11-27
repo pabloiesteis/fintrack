@@ -23,7 +23,12 @@ import { useToast } from "@/composables/useToast";
 import { getErrorMessage, isMockMode } from "@/services";
 import { useInvestmentsStore } from "@/stores/investments";
 import type { Investment, InvestmentType } from "@/types";
-import { formatCompactCurrency, formatCurrency, formatNumber, formatPercent } from "@/utils/format";
+import {
+  formatCompactCurrency,
+  formatCurrency,
+  formatNumber,
+  formatPercent,
+} from "@/utils/format";
 
 const investmentsStore = useInvestmentsStore();
 const toast = useToast();
@@ -98,7 +103,9 @@ async function refreshQuotes() {
     await investmentsStore.refreshQuotes();
     toast.success("Cotizaciones actualizadas");
   } catch (err) {
-    toast.error(getErrorMessage(err, "No se pudieron actualizar las cotizaciones"));
+    toast.error(
+      getErrorMessage(err, "No se pudieron actualizar las cotizaciones"),
+    );
   }
 }
 
@@ -138,8 +145,8 @@ onMounted(async () => {
       v-if="isMockMode"
       class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
     >
-      Las cotizaciones son simuladas. La integración real con CoinGecko se conectará
-      a través del backend.
+      Las cotizaciones son simuladas. La integración real con CoinGecko se
+      conectará a través del backend.
     </div>
 
     <div
@@ -185,8 +192,12 @@ onMounted(async () => {
 
     <div class="mt-6 grid gap-6 xl:grid-cols-3">
       <!-- Posiciones -->
-      <div class="overflow-hidden rounded-2xl border border-gray-200 shadow-sm xl:col-span-2">
-        <div class="flex items-center justify-between border-b border-gray-200 px-5 py-4">
+      <div
+        class="overflow-hidden rounded-2xl border border-gray-200 shadow-sm xl:col-span-2"
+      >
+        <div
+          class="flex items-center justify-between border-b border-gray-200 px-5 py-4"
+        >
           <h2 class="text-sm font-semibold text-gray-900">Posiciones</h2>
           <span class="text-xs text-gray-500">{{ rows.length }} activos</span>
         </div>
@@ -204,14 +215,46 @@ onMounted(async () => {
             <table class="min-w-full divide-y divide-white/8">
               <thead class="bg-gray-50/70">
                 <tr>
-                  <th class="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Activo</th>
-                  <th class="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500">Cantidad</th>
-                  <th class="hidden px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500 lg:table-cell">Compra</th>
-                  <th class="hidden px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500 lg:table-cell">Actual</th>
-                  <th class="hidden px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500 2xl:table-cell">Invertido</th>
-                  <th class="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500">Valor</th>
-                  <th class="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500">P/L</th>
-                  <th class="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500">Acciones</th>
+                  <th
+                    class="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500"
+                  >
+                    Activo
+                  </th>
+                  <th
+                    class="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500"
+                  >
+                    Cantidad
+                  </th>
+                  <th
+                    class="hidden px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500 lg:table-cell"
+                  >
+                    Compra
+                  </th>
+                  <th
+                    class="hidden px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500 lg:table-cell"
+                  >
+                    Actual
+                  </th>
+                  <th
+                    class="hidden px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500 2xl:table-cell"
+                  >
+                    Invertido
+                  </th>
+                  <th
+                    class="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500"
+                  >
+                    Valor
+                  </th>
+                  <th
+                    class="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500"
+                  >
+                    P/L
+                  </th>
+                  <th
+                    class="px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500"
+                  >
+                    Acciones
+                  </th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-white/8">
@@ -228,8 +271,12 @@ onMounted(async () => {
                         {{ item.symbol.slice(0, 4) }}
                       </span>
                       <div class="min-w-0">
-                        <p class="text-sm font-medium text-gray-900">{{ item.symbol }}</p>
-                        <p class="max-w-[160px] truncate text-xs text-gray-500">{{ item.name }}</p>
+                        <p class="text-sm font-medium text-gray-900">
+                          {{ item.symbol }}
+                        </p>
+                        <p class="max-w-40 truncate text-xs text-gray-500">
+                          {{ item.name }}
+                        </p>
                       </div>
                       <span
                         class="ml-1 rounded-full px-2 py-0.5 text-[10px] font-medium"
@@ -239,31 +286,49 @@ onMounted(async () => {
                       </span>
                     </div>
                   </td>
-                  <td class="whitespace-nowrap px-4 py-3.5 text-right text-sm text-gray-700">
+                  <td
+                    class="whitespace-nowrap px-4 py-3.5 text-right text-sm text-gray-700"
+                  >
                     {{ formatNumber(item.quantity) }}
                   </td>
-                  <td class="hidden whitespace-nowrap px-4 py-3.5 text-right text-sm text-gray-700 lg:table-cell">
+                  <td
+                    class="hidden whitespace-nowrap px-4 py-3.5 text-right text-sm text-gray-700 lg:table-cell"
+                  >
                     {{ formatCurrency(item.buyPrice) }}
                   </td>
-                  <td class="hidden whitespace-nowrap px-4 py-3.5 text-right text-sm text-gray-700 lg:table-cell">
+                  <td
+                    class="hidden whitespace-nowrap px-4 py-3.5 text-right text-sm text-gray-700 lg:table-cell"
+                  >
                     {{ formatCurrency(item.currentPrice) }}
                   </td>
-                  <td class="hidden whitespace-nowrap px-4 py-3.5 text-right text-sm text-gray-700 2xl:table-cell">
+                  <td
+                    class="hidden whitespace-nowrap px-4 py-3.5 text-right text-sm text-gray-700 2xl:table-cell"
+                  >
                     {{ formatCurrency(item.invested) }}
                   </td>
-                  <td class="whitespace-nowrap px-4 py-3.5 text-right text-sm font-medium text-gray-900">
+                  <td
+                    class="whitespace-nowrap px-4 py-3.5 text-right text-sm font-medium text-gray-900"
+                  >
                     {{ formatCurrency(item.value) }}
                   </td>
                   <td class="whitespace-nowrap px-4 py-3.5 text-right">
                     <p
                       class="text-sm font-semibold"
-                      :class="item.profitLoss >= 0 ? 'text-emerald-600' : 'text-rose-600'"
+                      :class="
+                        item.profitLoss >= 0
+                          ? 'text-emerald-600'
+                          : 'text-rose-600'
+                      "
                     >
                       {{ formatCurrency(item.profitLoss) }}
                     </p>
                     <p
                       class="text-[11px]"
-                      :class="item.profitLoss >= 0 ? 'text-emerald-500' : 'text-rose-500'"
+                      :class="
+                        item.profitLoss >= 0
+                          ? 'text-emerald-500'
+                          : 'text-rose-500'
+                      "
                     >
                       {{ formatPercent(item.profitLossPercent, true) }}
                     </p>
@@ -308,8 +373,12 @@ onMounted(async () => {
                     {{ item.symbol.slice(0, 4) }}
                   </span>
                   <div class="min-w-0">
-                    <p class="text-sm font-medium text-gray-900">{{ item.symbol }}</p>
-                    <p class="truncate text-xs text-gray-500">{{ item.name }}</p>
+                    <p class="text-sm font-medium text-gray-900">
+                      {{ item.symbol }}
+                    </p>
+                    <p class="truncate text-xs text-gray-500">
+                      {{ item.name }}
+                    </p>
                   </div>
                 </div>
                 <span
@@ -323,21 +392,31 @@ onMounted(async () => {
               <div class="mt-3 grid grid-cols-2 gap-2 text-xs">
                 <div>
                   <p class="text-gray-500">Cantidad</p>
-                  <p class="font-medium text-gray-800">{{ formatNumber(item.quantity) }}</p>
+                  <p class="font-medium text-gray-800">
+                    {{ formatNumber(item.quantity) }}
+                  </p>
                 </div>
                 <div class="text-right">
                   <p class="text-gray-500">Valor actual</p>
-                  <p class="font-medium text-gray-800">{{ formatCurrency(item.value) }}</p>
+                  <p class="font-medium text-gray-800">
+                    {{ formatCurrency(item.value) }}
+                  </p>
                 </div>
                 <div>
                   <p class="text-gray-500">Precio compra</p>
-                  <p class="font-medium text-gray-800">{{ formatCurrency(item.buyPrice) }}</p>
+                  <p class="font-medium text-gray-800">
+                    {{ formatCurrency(item.buyPrice) }}
+                  </p>
                 </div>
                 <div class="text-right">
                   <p class="text-gray-500">P/L</p>
                   <p
                     class="font-semibold"
-                    :class="item.profitLoss >= 0 ? 'text-emerald-600' : 'text-rose-600'"
+                    :class="
+                      item.profitLoss >= 0
+                        ? 'text-emerald-600'
+                        : 'text-rose-600'
+                    "
                   >
                     {{ formatCurrency(item.profitLoss) }}
                     ({{ formatPercent(item.profitLossPercent, true) }})
@@ -385,7 +464,9 @@ onMounted(async () => {
       <!-- Distribución -->
       <div class="space-y-4">
         <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-          <h2 class="text-sm font-semibold text-gray-900">Distribución de la cartera</h2>
+          <h2 class="text-sm font-semibold text-gray-900">
+            Distribución de la cartera
+          </h2>
           <p class="mt-0.5 text-xs text-gray-500">Por tipo de activo</p>
           <div class="mt-5">
             <DonutChart
@@ -403,13 +484,19 @@ onMounted(async () => {
           <dl class="mt-4 space-y-3 text-sm">
             <div class="flex items-center justify-between gap-3">
               <dt class="text-gray-500">Capital invertido</dt>
-              <dd class="font-medium text-gray-900">{{ formatCurrency(totals.invested) }}</dd>
+              <dd class="font-medium text-gray-900">
+                {{ formatCurrency(totals.invested) }}
+              </dd>
             </div>
             <div class="flex items-center justify-between gap-3">
               <dt class="text-gray-500">Valor actual</dt>
-              <dd class="font-medium text-gray-900">{{ formatCurrency(totals.value) }}</dd>
+              <dd class="font-medium text-gray-900">
+                {{ formatCurrency(totals.value) }}
+              </dd>
             </div>
-            <div class="flex items-center justify-between gap-3 border-t border-gray-100 pt-3">
+            <div
+              class="flex items-center justify-between gap-3 border-t border-gray-100 pt-3"
+            >
               <dt class="text-gray-500">Rentabilidad</dt>
               <dd
                 class="text-base font-semibold"

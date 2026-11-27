@@ -83,12 +83,12 @@ const segments = computed(() => {
       <div
         class="absolute inset-0 flex flex-col items-center justify-center text-center"
       >
-        <span v-if="centerValue" class="text-xl font-semibold text-gray-900">
+        <span v-if="centerValue" class="text-md font-semibold text-gray-900">
           {{ centerValue }}
         </span>
         <span
           v-if="centerLabel"
-          class="mt-0.5 max-w-25 text-[11px] leading-tight text-gray-500"
+          class="mt-0.5 max-w-25 text-[12px] leading-tight text-gray-500"
         >
           {{ centerLabel }}
         </span>
