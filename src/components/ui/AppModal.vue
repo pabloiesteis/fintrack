@@ -68,13 +68,18 @@ onBeforeUnmount(() => {
         aria-modal="true"
         :aria-label="title"
       >
-        <div class="absolute inset-0 bg-black/65 backdrop-blur-sm" @click="onBackdrop" />
+        <div
+          class="absolute inset-0 bg-black/65 backdrop-blur-sm"
+          @click="onBackdrop"
+        />
 
         <div
           class="modal-panel relative flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-white/10 bg-[#141420] text-zinc-200 shadow-2xl sm:rounded-2xl"
           :class="sizeClasses[size]"
         >
-          <div class="flex items-start justify-between gap-4 border-b border-white/8 bg-white/[0.02] px-5 py-4 sm:px-6">
+          <div
+            class="flex items-start justify-between gap-4 border-b border-white/8 bg-white/2 px-5 py-4 sm:px-6"
+          >
             <div>
               <h2 class="text-base font-semibold text-zinc-100">{{ title }}</h2>
               <p v-if="description" class="mt-0.5 text-sm text-zinc-400">
@@ -97,7 +102,7 @@ onBeforeUnmount(() => {
 
           <div
             v-if="$slots.footer"
-            class="flex flex-col-reverse gap-2 border-t border-white/8 bg-white/[0.02] px-5 py-4 sm:flex-row sm:justify-end sm:px-6"
+            class="flex flex-col-reverse gap-2 border-t border-white/8 bg-white/2 px-5 py-4 sm:flex-row sm:justify-end sm:px-6"
           >
             <slot name="footer" />
           </div>

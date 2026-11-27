@@ -34,7 +34,11 @@ const uid = useId();
 
 <template>
   <div>
-    <label v-if="label" :for="uid" class="mb-1.5 block text-sm font-medium text-zinc-300">
+    <label
+      v-if="label"
+      :for="uid"
+      class="mb-1.5 block text-sm font-medium text-zinc-300"
+    >
       {{ label }}
       <span v-if="required" class="text-red-500">*</span>
     </label>
@@ -45,7 +49,7 @@ const uid = useId();
         :required="required"
         :disabled="disabled"
         :aria-invalid="error ? 'true' : undefined"
-        class="w-full appearance-none rounded-lg border border-white/10 bg-[#0f0f17] px-3.5 py-2.5 pr-10 text-sm text-zinc-100 shadow-sm outline-none transition focus:ring-2 disabled:cursor-not-allowed disabled:bg-white/[0.03] disabled:text-zinc-500"
+        class="w-full appearance-none rounded-lg border border-white/10 bg-[#0f0f17] px-3.5 py-2.5 pr-10 text-sm text-zinc-100 shadow-sm outline-none transition focus:ring-2 disabled:cursor-not-allowed disabled:bg-white/2 disabled:text-zinc-500"
         :class="
           error
             ? 'border-red-400/40 focus:border-red-400 focus:ring-red-400/20'
@@ -53,7 +57,11 @@ const uid = useId();
         "
       >
         <option :value="null" disabled>{{ placeholder }}</option>
-        <option v-for="option in options" :key="option.value" :value="option.value">
+        <option
+          v-for="option in options"
+          :key="option.value"
+          :value="option.value"
+        >
           {{ option.label }}
         </option>
       </select>

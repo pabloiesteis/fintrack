@@ -38,7 +38,11 @@ const describedBy = computed(() =>
 
 <template>
   <div>
-    <label v-if="label" :for="uid" class="mb-1.5 block text-sm font-medium text-zinc-300">
+    <label
+      v-if="label"
+      :for="uid"
+      class="mb-1.5 block text-sm font-medium text-zinc-300"
+    >
       {{ label }}
       <span v-if="required" class="text-red-500">*</span>
     </label>
@@ -56,7 +60,7 @@ const describedBy = computed(() =>
       :inputmode="inputmode"
       :aria-invalid="error ? 'true' : undefined"
       :aria-describedby="describedBy"
-      class="w-full rounded-lg border border-white/10 bg-[#0f0f17] px-3.5 py-2.5 text-sm text-zinc-100 shadow-sm outline-none transition placeholder:text-zinc-500 focus:ring-2 disabled:cursor-not-allowed disabled:bg-white/[0.03] disabled:text-zinc-500"
+      class="w-full rounded-lg border border-white/10 bg-[#0f0f17] px-3.5 py-2.5 text-sm text-zinc-100 shadow-sm outline-none transition placeholder:text-zinc-500 focus:ring-2 disabled:cursor-not-allowed disabled:bg-white/3 disabled:text-zinc-500"
       :class="
         error
           ? 'border-red-400/40 focus:border-red-400 focus:ring-red-400/20'
@@ -66,7 +70,11 @@ const describedBy = computed(() =>
     <p v-if="error" :id="`${uid}-help`" class="mt-1.5 text-xs text-red-300">
       {{ error }}
     </p>
-    <p v-else-if="hint" :id="`${uid}-help`" class="mt-1.5 text-xs text-zinc-500">
+    <p
+      v-else-if="hint"
+      :id="`${uid}-help`"
+      class="mt-1.5 text-xs text-zinc-500"
+    >
       {{ hint }}
     </p>
   </div>
