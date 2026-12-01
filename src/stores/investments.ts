@@ -98,7 +98,10 @@ export const useInvestmentsStore = defineStore("investments", () => {
     }
   }
 
-  async function update(id: number, input: InvestmentInput): Promise<Investment> {
+  async function update(
+    id: number,
+    input: InvestmentInput,
+  ): Promise<Investment> {
     saving.value = true;
     error.value = null;
     try {
@@ -135,7 +138,10 @@ export const useInvestmentsStore = defineStore("investments", () => {
     try {
       items.value = sortByValue(await api.investments.refreshQuotes());
     } catch (err) {
-      error.value = getErrorMessage(err, "No se pudieron actualizar las cotizaciones");
+      error.value = getErrorMessage(
+        err,
+        "No se pudieron actualizar las cotizaciones",
+      );
       throw err;
     } finally {
       refreshing.value = false;

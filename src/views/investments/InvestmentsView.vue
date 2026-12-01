@@ -16,6 +16,7 @@ import InvestmentFormModal from "@/components/investments/InvestmentFormModal.vu
 import AppButton from "@/components/ui/AppButton.vue";
 import ConfirmDialog from "@/components/ui/ConfirmDialog.vue";
 import DonutChart from "@/components/ui/DonutChart.vue";
+import DonutApexChart from "@/components/ui/DonutApexChart.vue";
 import EmptyState from "@/components/ui/EmptyState.vue";
 import PageHeader from "@/components/ui/PageHeader.vue";
 import StatCard from "@/components/ui/StatCard.vue";
@@ -470,10 +471,19 @@ onMounted(async () => {
           <p class="mt-0.5 text-xs text-gray-500">Por tipo de activo</p>
           <div class="mt-5">
             <DonutChart
+              v-if="true"
               :data="investmentsStore.allocation"
               :size="170"
               :thickness="20"
               :center-value="formatCompactCurrency(totals.value)"
+              center-label="Valor cartera"
+            />
+            <DonutApexChart
+              v-show="true"
+              :data="investmentsStore.allocation"
+              :size="280"
+              :thickness="40"
+              :center-value="formatCurrency(totals.value)"
               center-label="Valor cartera"
             />
           </div>
