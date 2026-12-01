@@ -11,20 +11,14 @@ import type {
   User,
 } from "@/types";
 
-/**
- * Contrato único que consumen las stores.
- *
- * Existen dos implementaciones:
- *  - mock.ts  → datos locales en localStorage (desarrollo sin backend)
- *  - http.ts  → llamadas reales a la API NestJS
- *
- * La implementación activa se elige en services/index.ts con la variable
- * de entorno VITE_USE_MOCKS.
- */
 export interface Api {
   auth: {
     login(email: string, password: string): Promise<AuthResponse>;
-    register(name: string, email: string, password: string): Promise<AuthResponse>;
+    register(
+      name: string,
+      email: string,
+      password: string,
+    ): Promise<AuthResponse>;
     me(): Promise<User>;
   };
   categories: {
