@@ -1,4 +1,4 @@
-# FinTrack — frontend
+# FinTrack
 
 Interfaz web de FinTrack para controlar finanzas personales: autenticación, dashboard,
 transacciones, presupuestos e inversiones.
