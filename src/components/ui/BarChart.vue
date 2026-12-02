@@ -22,8 +22,10 @@ function barHeight(value: number): string {
 </script>
 
 <template>
-  <div>
-    <div class="mb-4 flex items-center justify-end gap-4 text-xs text-gray-500">
+  <div class="h-full items-center justify-center flex flex-col">
+    <div
+      class="mb-4 flex self-end justify-self-end gap-4 text-xs text-gray-500"
+    >
       <span class="inline-flex items-center gap-1.5">
         <span class="size-2.5 rounded-full bg-indigo-500" />
         Ingresos
@@ -34,7 +36,7 @@ function barHeight(value: number): string {
       </span>
     </div>
 
-    <div class="flex gap-3">
+    <div class="flex gap-3 items-center w-full">
       <div
         class="flex w-12 shrink-0 flex-col justify-between pb-6 text-right text-[10px] text-gray-400"
         :style="{ height: `${height + 24}px` }"
@@ -44,15 +46,15 @@ function barHeight(value: number): string {
         <span>0 €</span>
       </div>
 
-      <div class="min-w-0 flex-1">
-        <div class="relative" :style="{ height: `${height}px` }">
+      <div class="min-w-0 flex-1 items-center justify-center">
+        <div class="relative self-center" :style="{ height: `${height}px` }">
           <div class="absolute inset-0 flex flex-col justify-between">
             <span class="border-t border-dashed border-white/8" />
             <span class="border-t border-dashed border-white/8" />
             <span class="border-t border-white/10" />
           </div>
 
-          <div class="absolute inset-0 flex items-end justify-around gap-2">
+          <div class="absolute inset-0 flex items-center justify-center gap-2">
             <div
               v-for="point in data"
               :key="point.month"
@@ -73,8 +75,12 @@ function barHeight(value: number): string {
                 class="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden w-max -translate-x-1/2 rounded-lg border border-white/10 bg-[#181826] px-2.5 py-1.5 text-[11px] shadow-lg group-hover:block"
               >
                 <p class="font-medium text-zinc-100">{{ point.label }}</p>
-                <p class="mt-0.5 text-indigo-300">+{{ formatCurrency(point.income) }}</p>
-                <p class="text-rose-300">−{{ formatCurrency(point.expense) }}</p>
+                <p class="mt-0.5 text-indigo-300">
+                  +{{ formatCurrency(point.income) }}
+                </p>
+                <p class="text-rose-300">
+                  −{{ formatCurrency(point.expense) }}
+                </p>
               </div>
             </div>
           </div>

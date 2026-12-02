@@ -118,8 +118,9 @@ const chartOptions = computed<ApexOptions>(() => ({
     },
   },
   stroke: {
-    show: false,
+    show: true,
     width: 1,
+    colors: ["oklch(90% 0 0)"],
   },
 
   labels: props.data.map((item) => item.label),
@@ -138,7 +139,6 @@ const chartOptions = computed<ApexOptions>(() => ({
   },
   plotOptions: {
     pie: {
-      spacing: 3,
       donut: {
         size: donutSize.value,
         labels: {

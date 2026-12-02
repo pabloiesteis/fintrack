@@ -21,7 +21,7 @@ import EmptyState from "@/components/ui/EmptyState.vue";
 import PageHeader from "@/components/ui/PageHeader.vue";
 import StatCard from "@/components/ui/StatCard.vue";
 import { useToast } from "@/composables/useToast";
-import { getErrorMessage, isMockMode } from "@/services";
+import { getErrorMessage } from "@/services";
 import { useInvestmentsStore } from "@/stores/investments";
 import type { Investment, InvestmentType } from "@/types";
 import {
@@ -141,14 +141,6 @@ onMounted(async () => {
         </AppButton>
       </template>
     </PageHeader>
-
-    <div
-      v-if="isMockMode"
-      class="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
-    >
-      Las cotizaciones son simuladas. La integración real con CoinGecko se
-      conectará a través del backend.
-    </div>
 
     <div
       v-if="investmentsStore.error"

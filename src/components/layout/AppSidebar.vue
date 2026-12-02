@@ -51,12 +51,19 @@ function handleLogout() {
     <div
       class="flex h-16 shrink-0 items-center gap-3 border-b border-white/8 px-5 text-md font-medium"
     >
-      <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 ring-1 ring-indigo-400/20">
-        <img src="/src/assets/img/fintrack-logo-notext.png" class="size-6 object-contain" />
+      <div class="flex size-10 shrink-0 items-center justify-center">
+        <img
+          src="/src/assets/img/fintrack-logo-notext.png"
+          class="size-6 object-contain"
+        />
       </div>
       <span
         class="truncate text-base font-semibold tracking-[0.2em] text-zinc-100 transition-[max-width,opacity] duration-200"
-        :class="props.isOpen ? 'max-w-full opacity-100' : 'pointer-events-none max-w-0 opacity-0'"
+        :class="
+          props.isOpen
+            ? 'max-w-full opacity-100'
+            : 'pointer-events-none max-w-0 opacity-0'
+        "
       >
         FINTRACK
       </span>
@@ -86,7 +93,11 @@ function handleLogout() {
         <component :is="item.icon" class="size-5 shrink-0" />
         <span
           class="truncate whitespace-nowrap transition-[max-width,opacity] duration-200"
-          :class="props.isOpen ? 'max-w-full opacity-100' : 'pointer-events-none max-w-0 opacity-0'"
+          :class="
+            props.isOpen
+              ? 'max-w-full opacity-100'
+              : 'pointer-events-none max-w-0 opacity-0'
+          "
         >
           {{ item.name }}
         </span>
@@ -123,7 +134,11 @@ function handleLogout() {
         <ArrowLeftOnRectangleIcon class="size-5 shrink-0" />
         <span
           class="truncate whitespace-nowrap transition-[max-width,opacity] duration-200"
-          :class="props.isOpen ? 'max-w-full opacity-100' : 'pointer-events-none max-w-0 opacity-0'"
+          :class="
+            props.isOpen
+              ? 'max-w-full opacity-100'
+              : 'pointer-events-none max-w-0 opacity-0'
+          "
         >
           Cerrar sesión
         </span>

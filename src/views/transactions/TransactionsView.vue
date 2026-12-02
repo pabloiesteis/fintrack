@@ -76,7 +76,11 @@ watch(
   () => {
     if (!transactionsStore.filters.categoryId) return;
     const category = categoriesStore.byId(transactionsStore.filters.categoryId);
-    if (!category || (transactionsStore.filters.type !== "all" && category.type !== transactionsStore.filters.type)) {
+    if (
+      !category ||
+      (transactionsStore.filters.type !== "all" &&
+        category.type !== transactionsStore.filters.type)
+    ) {
       transactionsStore.filters.categoryId = null;
     }
   },
@@ -160,8 +164,8 @@ onMounted(async () => {
 
     <!-- Filtros -->
     <div class="mt-6 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
-      <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-[1fr_180px_200px_170px_auto]">
-        <div class="relative">
+      <div class="grid sm:grid-cols-4 gap-3">
+        <div class="relative w-full">
           <MagnifyingGlassIcon
             class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-400"
           />
@@ -172,6 +176,16 @@ onMounted(async () => {
             class="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-9 pr-3.5 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
           />
         </div>
+
+        <button
+          v-if="hasFilters"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50"
+          @click="transactionsStore.resetFilters()"
+        >
+          <XMarkIcon class="size-4" />
+          Limpiar
+        </button>
 
         <select
           v-model="transactionsStore.filters.type"
@@ -201,16 +215,6 @@ onMounted(async () => {
           type="month"
           class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-700 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
         />
-
-        <button
-          v-if="hasFilters"
-          type="button"
-          class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50"
-          @click="transactionsStore.resetFilters()"
-        >
-          <XMarkIcon class="size-4" />
-          Limpiar
-        </button>
       </div>
     </div>
 
@@ -222,15 +226,22 @@ onMounted(async () => {
     </div>
 
     <!-- Listado -->
-    <div class="mt-6 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-      <div class="flex items-center justify-between border-b border-gray-100 px-5 py-4">
+    <div
+      class="mt-6 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm"
+    >
+      <div
+        class="flex items-center justify-between border-b border-gray-100 px-5 py-4"
+      >
         <h2 class="text-sm font-semibold text-gray-900">Movimientos</h2>
         <span class="text-xs text-gray-500">
           {{ transactionsStore.filtered.length }} resultados
         </span>
       </div>
 
-      <div v-if="transactionsStore.loading" class="flex items-center justify-center gap-2 px-6 py-16 text-sm text-gray-500">
+      <div
+        v-if="transactionsStore.loading"
+        class="flex items-center justify-center gap-2 px-6 py-16 text-sm text-gray-500"
+      >
         <ArrowPathIcon class="size-5 animate-spin text-indigo-500" />
         Cargando transacciones...
       </div>
@@ -241,19 +252,43 @@ onMounted(async () => {
           <table class="min-w-full divide-y divide-gray-700">
             <thead class="bg-gray-50/70">
               <tr>
-                <th class="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Fecha</th>
-                <th class="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Descripción</th>
-                <th class="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Categoría</th>
-                <th class="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500">Tipo</th>
-                <th class="px-5 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500">Importe</th>
-                <th class="px-5 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500">Acciones</th>
+                <th
+                  class="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500"
+                >
+                  Fecha
+                </th>
+                <th
+                  class="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500"
+                >
+                  Descripción
+                </th>
+                <th
+                  class="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500"
+                >
+                  Categoría
+                </th>
+                <th
+                  class="px-5 py-3 text-left text-[11px] font-semibold uppercase tracking-wider text-gray-500"
+                >
+                  Tipo
+                </th>
+                <th
+                  class="px-5 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500"
+                >
+                  Importe
+                </th>
+                <th
+                  class="px-5 py-3 text-right text-[11px] font-semibold uppercase tracking-wider text-gray-500"
+                >
+                  Acciones
+                </th>
               </tr>
             </thead>
             <tbody class="divide-y divide-gray-700">
               <tr
                 v-for="{ transaction, category } in paginatedView"
                 :key="transaction.id"
-                class="transition-colors hover:bg-white/[0.04]"
+                class="transition-colors hover:bg-white/4"
               >
                 <td class="whitespace-nowrap px-5 py-3.5 text-sm text-gray-500">
                   {{ formatDate(transaction.date) }}
@@ -262,7 +297,10 @@ onMounted(async () => {
                   <p class="text-sm font-medium text-gray-900">
                     {{ transaction.description }}
                   </p>
-                  <p v-if="transaction.notes" class="mt-0.5 max-w-xs truncate text-xs text-gray-400">
+                  <p
+                    v-if="transaction.notes"
+                    class="mt-0.5 max-w-xs truncate text-xs text-gray-400"
+                  >
                     {{ transaction.notes }}
                   </p>
                 </td>
@@ -273,7 +311,9 @@ onMounted(async () => {
                       {{ category.name }}
                     </span>
                   </div>
-                  <span v-else class="text-sm text-gray-400">Sin categoría</span>
+                  <span v-else class="text-sm text-gray-400"
+                    >Sin categoría</span
+                  >
                 </td>
                 <td class="whitespace-nowrap px-5 py-3.5">
                   <span
@@ -286,16 +326,25 @@ onMounted(async () => {
                   >
                     <span
                       class="size-1.5 rounded-full"
-                      :class="transaction.type === 'income' ? 'bg-emerald-500' : 'bg-rose-500'"
+                      :class="
+                        transaction.type === 'income'
+                          ? 'bg-emerald-500'
+                          : 'bg-rose-500'
+                      "
                     />
                     {{ transaction.type === "income" ? "Ingreso" : "Gasto" }}
                   </span>
                 </td>
                 <td
                   class="whitespace-nowrap px-5 py-3.5 text-right text-sm font-semibold"
-                  :class="transaction.type === 'income' ? 'text-emerald-600' : 'text-rose-600'"
+                  :class="
+                    transaction.type === 'income'
+                      ? 'text-emerald-600'
+                      : 'text-rose-600'
+                  "
                 >
-                  {{ transaction.type === "income" ? "+" : "−" }}{{ formatCurrency(transaction.amount) }}
+                  {{ transaction.type === "income" ? "+" : "−"
+                  }}{{ formatCurrency(transaction.amount) }}
                 </td>
                 <td class="whitespace-nowrap px-5 py-3.5 text-right">
                   <div class="flex items-center justify-end gap-1">
@@ -327,7 +376,7 @@ onMounted(async () => {
           <li
             v-for="{ transaction, category } in paginatedView"
             :key="transaction.id"
-            class="px-4 py-4 transition-colors hover:bg-white/[0.04]"
+            class="px-4 py-4 transition-colors hover:bg-white/4"
           >
             <div class="flex items-start gap-3">
               <CategoryIcon v-if="category" :category="category" size="md" />
@@ -342,9 +391,14 @@ onMounted(async () => {
               </div>
               <p
                 class="shrink-0 text-sm font-semibold"
-                :class="transaction.type === 'income' ? 'text-emerald-600' : 'text-rose-600'"
+                :class="
+                  transaction.type === 'income'
+                    ? 'text-emerald-600'
+                    : 'text-rose-600'
+                "
               >
-                {{ transaction.type === "income" ? "+" : "−" }}{{ formatCurrency(transaction.amount) }}
+                {{ transaction.type === "income" ? "+" : "−"
+                }}{{ formatCurrency(transaction.amount) }}
               </p>
             </div>
             <div class="mt-3 flex justify-end gap-2">
@@ -369,9 +423,12 @@ onMounted(async () => {
         </ul>
 
         <!-- Paginación -->
-        <div class="flex flex-col items-center justify-between gap-3 border-t border-gray-100 px-5 py-3.5 sm:flex-row">
+        <div
+          class="flex flex-col items-center justify-between gap-3 border-t border-gray-100 px-5 py-3.5 sm:flex-row"
+        >
           <p class="text-xs text-gray-500">
-            Página {{ transactionsStore.page }} de {{ transactionsStore.totalPages }}
+            Página {{ transactionsStore.page }} de
+            {{ transactionsStore.totalPages }}
           </p>
           <div class="flex items-center gap-2">
             <AppButton

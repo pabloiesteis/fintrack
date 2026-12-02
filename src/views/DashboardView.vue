@@ -152,13 +152,13 @@ onMounted(async () => {
           :max="currentMonth()"
           class="rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-700 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
         />
-        <RouterLink
+        <!--<RouterLink
           to="/transactions?new=1"
           class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700"
         >
           <PlusIcon class="size-4" />
           Nueva transacción
-        </RouterLink>
+        </RouterLink>-->
       </template>
     </PageHeader>
 
@@ -204,9 +204,9 @@ onMounted(async () => {
     <!-- Gráficos -->
     <div class="mt-6 grid gap-6 xl:grid-cols-3">
       <div
-        class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm xl:col-span-2"
+        class="flex flex-col flex-1 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm xl:col-span-2"
       >
-        <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center justify-between gap-3">
           <div>
             <h2 class="text-sm font-semibold text-gray-900">
               Ingresos vs. gastos
@@ -215,8 +215,8 @@ onMounted(async () => {
           </div>
           <ChartBarIcon class="size-5 text-gray-300" />
         </div>
-        <div class="mt-5">
-          <BarChart :data="monthlySeries" :height="210" />
+        <div class="flex flex-col flex-1 mt-5">
+          <BarChart :data="monthlySeries" />
         </div>
       </div>
 

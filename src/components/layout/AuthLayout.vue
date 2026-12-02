@@ -32,25 +32,23 @@ const features = [
     />
 
     <div
-      class="relative mx-auto grid w-full max-w-6xl overflow-hidden rounded-3xl border border-white/10 bg-[#11111a]/70 shadow-[0_0_0_1px_rgba(255,255,255,0.03),0_30px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl lg:grid-cols-2"
+      class="relative mx-auto grid w-full max-w-7xl overflow-hidden rounded-3xl border border-white/10 bg-[#11111a]/70 shadow-[0_0_0_1px_rgba(255,255,255,0.03),0_30px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl lg:grid-cols-2"
     >
       <!-- Panel principal de marca -->
       <div
-        class="flex flex-col justify-between border-b border-white/8 p-8 sm:p-10 lg:border-b-0 lg:border-r lg:p-12"
+        class="flex flex-col justify-center border-b border-white/8 p-8 sm:p-10 lg:border-b-0 lg:border-r lg:p-12"
       >
         <div>
-          <div class="mb-12 flex items-center gap-4">
-            <div
-              class="flex size-14 items-center justify-center rounded-2xl bg-indigo-500/10 ring-1 ring-inset ring-indigo-400/25"
-            >
+          <div class="mb-10 flex items-center gap-4 mt-10">
+            <div class="flex size-14 items-center justify-center">
               <img
                 src="/src/assets/img/fintrack-logo-notext.png"
                 alt="FinTrack"
-                class="size-9 object-contain"
+                class="size-12 object-contain"
               />
             </div>
             <div>
-              <p class="text-3xl font-semibold tracking-[0.22em] text-white">
+              <p class="text-4xl font-semibold tracking-[0.22em] text-white">
                 FINTRACK
               </p>
               <p
@@ -61,14 +59,9 @@ const features = [
             </div>
           </div>
 
-          <div class="max-w-md">
-            <p
-              class="mb-4 inline-flex rounded-full border border-indigo-400/20 bg-indigo-500/10 px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-indigo-300"
-            >
-              Control financiero
-            </p>
+          <div class="max-w-md py-5">
             <h1
-              class="text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl"
+              class="text-3xl font-semibold leading-tight tracking-tight text-white sm:text-2xl lg:text-5xl"
             >
               Tus finanzas personales, en orden.
             </h1>
@@ -99,8 +92,8 @@ const features = [
         <div
           class="mt-10 flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-zinc-500"
         >
-          <span class="size-1.5 rounded-full bg-emerald-400"></span>
-          Privacidad por diseño · Sin Open Banking obligatorio
+          <span class="size-1 rounded-full bg-emerald-400 leading-0"></span>
+          Privacidad por diseño - Sin open banking obligatorio
         </div>
       </div>
 
@@ -111,11 +104,6 @@ const features = [
             class="rounded-2xl border border-white/10 bg-[#141420]/90 p-6 shadow-[0_0_0_1px_rgba(255,255,255,0.03),0_20px_50px_rgba(0,0,0,0.45)] sm:p-8"
           >
             <div class="mb-6">
-              <p
-                class="mb-2 text-[11px] uppercase tracking-[0.2em] text-indigo-300/80"
-              >
-                Acceso seguro
-              </p>
               <h2 class="text-2xl font-semibold tracking-tight text-white">
                 {{ title }}
               </h2>

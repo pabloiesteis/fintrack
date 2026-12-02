@@ -56,7 +56,10 @@ export function addMonths(month: string, delta: number): string {
   return `${date.getFullYear()}-${`${date.getMonth() + 1}`.padStart(2, "0")}`;
 }
 
-export function formatMonth(month: string, style: "long" | "short" = "long"): string {
+export function formatMonth(
+  month: string,
+  style: "long" | "short" = "long",
+): string {
   const [year, monthNumber] = month.split("-").map(Number);
   const index = (monthNumber ?? 1) - 1;
   const names = style === "long" ? MONTHS_LONG : MONTHS_SHORT;

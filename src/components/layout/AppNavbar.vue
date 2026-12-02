@@ -3,7 +3,6 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { Bars3Icon } from "@heroicons/vue/24/outline";
 import { useAuthStore } from "@/stores/auth";
-import { isMockMode } from "@/services";
 import { initials } from "@/utils/format";
 
 const emit = defineEmits<{ "toggle-sidebar": [] }>();
@@ -33,21 +32,17 @@ const today = new Date().toLocaleDateString("es-ES", {
       >
         <Bars3Icon class="size-5" />
       </button>
-      <h1 class="truncate text-base font-semibold tracking-tight text-zinc-100 sm:text-lg">
+      <h1
+        class="truncate text-base font-semibold tracking-tight text-zinc-100 sm:text-lg"
+      >
         {{ pageTitle }}
       </h1>
     </div>
 
     <div class="flex shrink-0 items-center gap-3 sm:gap-4">
-      <span
-        v-if="isMockMode"
-        class="hidden rounded-full bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-300 ring-1 ring-inset ring-amber-400/20 sm:inline-flex"
-        title="Los datos son locales hasta conectar la API"
-      >
-        Modo demo
-      </span>
-
-      <span class="hidden text-xs capitalize text-zinc-500 lg:block">{{ today }}</span>
+      <span class="hidden text-xs capitalize text-gray-500 lg:block">{{
+        today
+      }}</span>
 
       <div class="flex items-center gap-2.5">
         <span
