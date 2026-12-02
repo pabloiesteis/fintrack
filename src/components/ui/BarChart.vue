@@ -22,7 +22,7 @@ function barHeight(value: number): string {
 </script>
 
 <template>
-  <div class="h-full items-center justify-center flex flex-col">
+  <div class="items-center justify-center flex flex-col">
     <div
       class="mb-4 flex self-end justify-self-end gap-4 text-xs text-gray-500"
     >
@@ -86,7 +86,7 @@ function barHeight(value: number): string {
           </div>
         </div>
 
-        <div class="mt-2 flex justify-around gap-2">
+        <div class="flex justify-around gap-2">
           <span
             v-for="point in data"
             :key="point.month"

@@ -200,192 +200,187 @@ onMounted(async () => {
       />
     </div>
 
-    <!-- Gráficos -->
-    <div class="mt-6 grid gap-6 xl:grid-cols-3">
-      <div
-        class="flex flex-col flex-1 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm xl:col-span-2"
-      >
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <h2 class="text-sm font-semibold text-gray-900">
-              Ingresos vs. gastos
-            </h2>
-            <p class="mt-0.5 text-xs text-gray-500">Últimos 6 meses</p>
+    <div class="flex flex-1 gap-3">
+      <!-- Gráficos de barras -->
+      <div class="mt-6 w-[75%] gap-6 flex flex-col">
+        <div
+          class="flex flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-semibold text-gray-900">
+                Ingresos vs. gastos
+              </h2>
+              <p class="mt-0.5 text-xs text-gray-500">Últimos 6 meses</p>
+            </div>
+            <ChartBarIcon class="size-5 text-gray-300" />
           </div>
-          <ChartBarIcon class="size-5 text-gray-300" />
-        </div>
-        <div class="flex flex-col flex-1 mt-5">
-          <BarChart :data="monthlySeries" />
-        </div>
-      </div>
-
-      <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-        <div class="flex items-start justify-between gap-3">
-          <div>
-            <h2 class="text-sm font-semibold text-gray-900">
-              Gastos por categoría
-            </h2>
-            <p class="mt-0.5 text-xs capitalize text-gray-500">
-              {{ monthLabel }}
-            </p>
+          <div class="flex flex-col mt-5">
+            <BarChart :data="monthlySeries" />
           </div>
-          <ChartPieIcon class="size-5 text-gray-300" />
         </div>
-        <div class="mt-5">
-          <DonutChart
-            v-show="false"
-            :data="expenseSegments"
-            :size="170"
-            :thickness="20"
-            :center-value="formatCompactCurrency(totals.expense)"
-            center-label="Gastos del mes"
-          />
-          <DonutApexChart
-            :data="expenseSegments"
-            :size="300"
-            :thickness="40"
-            :center-value="formatCompactCurrency(totals.expense)"
-            center-label="Gastos del mes"
-          />
-        </div>
-      </div>
-    </div>
-
-    <!-- Presupuestos y cartera -->
-    <div class="mt-6 grid gap-6 xl:grid-cols-3">
-      <div
-        class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm xl:col-span-2"
-      >
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <h2 class="text-sm font-semibold text-gray-900">Presupuestos</h2>
-            <p class="mt-0.5 text-xs text-gray-500">
-              {{ formatCurrency(budgetsStore.totals.spent) }} de
-              {{ formatCurrency(budgetsStore.totals.budgeted) }} utilizados
-            </p>
+        <div
+          class="rounded-2xl border h-full border-gray-200 bg-white p-5 shadow-sm"
+        >
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-semibold text-gray-900">Presupuestos</h2>
+              <p class="mt-0.5 text-xs text-gray-500">
+                {{ formatCurrency(budgetsStore.totals.spent) }} de
+                {{ formatCurrency(budgetsStore.totals.budgeted) }} utilizados
+              </p>
+            </div>
+            <RouterLink
+              to="/budgets"
+              class="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+            >
+              Ver todos
+            </RouterLink>
           </div>
-          <RouterLink
-            to="/budgets"
-            class="text-xs font-medium text-indigo-600 hover:text-indigo-700"
-          >
-            Ver todos
-          </RouterLink>
-        </div>
 
-        <div v-if="budgetProgress.length" class="mt-4 space-y-1">
-          <RouterLink
-            v-for="budget in budgetProgress"
-            :key="budget.id"
-            to="/budgets"
-            class="block rounded-xl px-3 py-3 transition-colors hover:bg-white/4"
-          >
-            <div class="flex items-center gap-3">
-              <CategoryIcon
-                v-if="budget.category"
-                :category="budget.category"
-                size="sm"
-              />
-              <div class="min-w-0 flex-1">
-                <div class="flex items-center justify-between gap-2">
-                  <p class="truncate text-sm font-medium text-gray-800">
-                    {{ budget.category?.name ?? "Categoría" }}
-                  </p>
-                  <p class="shrink-0 text-xs text-gray-500">
-                    {{ formatCurrency(budget.spent) }} /
-                    {{ formatCurrency(budget.amount) }}
-                  </p>
+          <div v-if="budgetProgress.length" class="mt-4 space-y-1">
+            <RouterLink
+              v-for="budget in budgetProgress"
+              :key="budget.id"
+              to="/budgets"
+              class="block rounded-xl px-3 py-3 transition-colors hover:bg-white/4"
+            >
+              <div class="flex items-center gap-3">
+                <CategoryIcon
+                  v-if="budget.category"
+                  :category="budget.category"
+                  size="sm"
+                />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="truncate text-sm font-medium text-gray-800">
+                      {{ budget.category?.name ?? "Categoría" }}
+                    </p>
+                    <p class="shrink-0 text-xs text-gray-500">
+                      {{ formatCurrency(budget.spent) }} /
+                      {{ formatCurrency(budget.amount) }}
+                    </p>
+                  </div>
+                  <div class="mt-2">
+                    <ProgressBar :value="budget.percent" size="sm" />
+                  </div>
                 </div>
-                <div class="mt-2">
-                  <ProgressBar :value="budget.percent" size="sm" />
-                </div>
+                <span
+                  class="w-12 shrink-0 text-right text-xs font-semibold"
+                  :class="
+                    budget.status === 'over'
+                      ? 'text-rose-600'
+                      : budget.status === 'warning'
+                        ? 'text-amber-600'
+                        : 'text-emerald-600'
+                  "
+                >
+                  {{ formatPercent(budget.percent) }}
+                </span>
               </div>
+            </RouterLink>
+          </div>
+
+          <EmptyState
+            v-else
+            title="Sin presupuestos este mes"
+            description="Crea presupuestos por categoría para controlar mejor tus gastos."
+            :icon="BanknotesIcon"
+          >
+            <template #action>
+              <RouterLink
+                to="/budgets?new=1"
+                class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+              >
+                Crear presupuesto
+              </RouterLink>
+            </template>
+          </EmptyState>
+        </div>
+      </div>
+
+      <!-- Graficos donut -->
+      <div class="mt-6 w-[25%] grid gap-6 xl:grid-cols-1">
+        <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-semibold text-gray-900">
+                Gastos por categoría
+              </h2>
+              <p class="mt-0.5 text-xs capitalize text-gray-500">
+                {{ monthLabel }}
+              </p>
+            </div>
+            <ChartPieIcon class="size-5 text-gray-300" />
+          </div>
+          <div class="mt-5">
+            <DonutApexChart
+              :data="expenseSegments"
+              :size="300"
+              :thickness="40"
+              :center-value="formatCompactCurrency(totals.expense)"
+              center-label="Gastos del mes"
+            />
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-semibold text-gray-900">Cartera</h2>
+              <p class="mt-0.5 text-xs text-gray-500">Distribución actual</p>
+            </div>
+            <RouterLink
+              to="/investments"
+              class="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+            >
+              Ver detalle
+            </RouterLink>
+          </div>
+
+          <div v-if="portfolio.positions" class="mt-5">
+            <DonutApexChart
+              :data="investmentsStore.allocation"
+              :size="300"
+              :thickness="40"
+              :center-value="formatCompactCurrency(portfolio.value)"
+              center-label="Valor"
+            />
+
+            <div
+              class="mt-4 flex items-center justify-between border-t border-gray-100 pt-3 text-sm"
+            >
+              <span class="text-gray-500">Rentabilidad</span>
               <span
-                class="w-12 shrink-0 text-right text-xs font-semibold"
+                class="inline-flex items-center gap-1 font-semibold"
                 :class="
-                  budget.status === 'over'
-                    ? 'text-rose-600'
-                    : budget.status === 'warning'
-                      ? 'text-amber-600'
-                      : 'text-emerald-600'
+                  portfolioPositive ? 'text-emerald-600' : 'text-rose-600'
                 "
               >
-                {{ formatPercent(budget.percent) }}
+                <ArrowTrendingUpIcon v-if="portfolioPositive" class="size-4" />
+                <ArrowTrendingDownIcon v-else class="size-4" />
+                {{ formatCurrency(portfolio.profitLoss) }}
+                ({{ formatPercent(portfolio.profitLossPercent, true) }})
               </span>
             </div>
-          </RouterLink>
-        </div>
-
-        <EmptyState
-          v-else
-          title="Sin presupuestos este mes"
-          description="Crea presupuestos por categoría para controlar mejor tus gastos."
-          :icon="BanknotesIcon"
-        >
-          <template #action>
-            <RouterLink
-              to="/budgets?new=1"
-              class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
-            >
-              Crear presupuesto
-            </RouterLink>
-          </template>
-        </EmptyState>
-      </div>
-
-      <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-        <div class="flex items-center justify-between gap-3">
-          <div>
-            <h2 class="text-sm font-semibold text-gray-900">Cartera</h2>
-            <p class="mt-0.5 text-xs text-gray-500">Distribución actual</p>
           </div>
-          <RouterLink
-            to="/investments"
-            class="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+
+          <EmptyState
+            v-else
+            title="Sin inversiones"
+            description="Añade tus posiciones para ver aquí el valor de tu cartera."
+            :icon="CurrencyDollarIcon"
           >
-            Ver detalle
-          </RouterLink>
+            <template #action>
+              <RouterLink
+                to="/investments?new=1"
+                class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+              >
+                Añadir posición
+              </RouterLink>
+            </template>
+          </EmptyState>
         </div>
-
-        <div v-if="portfolio.positions" class="mt-5">
-          <DonutApexChart
-            :data="investmentsStore.allocation"
-            :size="300"
-            :thickness="40"
-            :center-value="formatCompactCurrency(portfolio.value)"
-            center-label="Valor"
-          />
-
-          <div
-            class="mt-4 flex items-center justify-between border-t border-gray-100 pt-3 text-sm"
-          >
-            <span class="text-gray-500">Rentabilidad</span>
-            <span
-              class="inline-flex items-center gap-1 font-semibold"
-              :class="portfolioPositive ? 'text-emerald-600' : 'text-rose-600'"
-            >
-              <ArrowTrendingUpIcon v-if="portfolioPositive" class="size-4" />
-              <ArrowTrendingDownIcon v-else class="size-4" />
-              {{ formatCurrency(portfolio.profitLoss) }}
-              ({{ formatPercent(portfolio.profitLossPercent, true) }})
-            </span>
-          </div>
-        </div>
-
-        <EmptyState
-          v-else
-          title="Sin inversiones"
-          description="Añade tus posiciones para ver aquí el valor de tu cartera."
-          :icon="CurrencyDollarIcon"
-        >
-          <template #action>
-            <RouterLink
-              to="/investments?new=1"
-              class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
-            >
-              Añadir posición
-            </RouterLink>
-          </template>
-        </EmptyState>
       </div>
     </div>
 
