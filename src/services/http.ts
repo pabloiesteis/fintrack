@@ -15,6 +15,12 @@ import type {
 
 const BASE_URL = (import.meta.env.VITE_API_URL ?? "/api").replace(/\/+$/, "");
 
+let unauthorizedHandler: (() => void) | null = null;
+
+export function setUnauthorizedHandler(handler: () => void): void {
+  unauthorizedHandler = handler;
+}
+
 function extractMessage(payload: unknown, fallback: string): string {
   if (typeof payload === "string" && payload.trim()) return payload;
   if (payload && typeof payload === "object") {
@@ -61,6 +67,14 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   }
 
   if (!response.ok) {
+    if (
+      response.status === 401 &&
+      token &&
+      path !== "/auth/login" &&
+      path !== "/auth/register"
+    ) {
+      unauthorizedHandler?.();
+    }
     throw new ApiError(
       extractMessage(payload, `Error ${response.status} al llamar a la API`),
       response.status,

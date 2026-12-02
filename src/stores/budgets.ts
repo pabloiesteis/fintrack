@@ -125,6 +125,12 @@ export const useBudgetsStore = defineStore("budgets", () => {
     }
   }
 
+  function reset(): void {
+    items.value = [];
+    month.value = currentMonth();
+    error.value = null;
+  }
+
   return {
     items,
     month,
@@ -139,5 +145,6 @@ export const useBudgetsStore = defineStore("budgets", () => {
     create,
     update,
     remove,
+    reset,
   };
 });

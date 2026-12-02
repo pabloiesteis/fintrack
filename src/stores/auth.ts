@@ -1,7 +1,11 @@
 import { computed, ref } from "vue";
 import { defineStore } from "pinia";
-import { api, getErrorMessage } from "@/services";
+import { api, ApiError, getErrorMessage } from "@/services";
 import type { User } from "@/types";
+import { useBudgetsStore } from "./budgets";
+import { useCategoriesStore } from "./categories";
+import { useInvestmentsStore } from "./investments";
+import { useTransactionsStore } from "./transactions";
 
 function readStoredUser(): User | null {
   const raw = localStorage.getItem("user");
@@ -72,10 +76,11 @@ export const useAuthStore = defineStore("auth", () => {
   }
 
   /**
-   * Restaura la sesión guardada. No redirige: de eso se encarga el router
-   * guard y los componentes que llaman a logout().
+   * Restaura la sesión guardada y valida el token contra la API.
+   * Si el token ha caducado o no es válido, limpia la sesión.
    */
-  function init(): void {
+  async function init(): Promise<void> {
+    localStorage.removeItem("fintrack:mock-db:v1");
     const savedToken = localStorage.getItem("token");
     if (!savedToken) {
       clearSession();
@@ -83,10 +88,24 @@ export const useAuthStore = defineStore("auth", () => {
     }
     token.value = savedToken;
     user.value = user.value ?? readStoredUser();
+
+    try {
+      const currentUser = await api.auth.me();
+      user.value = currentUser;
+      localStorage.setItem("user", JSON.stringify(currentUser));
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        logout();
+      }
+    }
   }
 
   function logout(): void {
     clearSession();
+    useTransactionsStore().reset();
+    useBudgetsStore().reset();
+    useInvestmentsStore().reset();
+    useCategoriesStore().reset();
   }
 
   return {

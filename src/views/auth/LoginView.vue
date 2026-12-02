@@ -20,12 +20,6 @@ const password = ref("");
 const error = ref("");
 const showPassword = ref(false);
 
-function fillDemo() {
-  email.value = "demo@fintrack.app";
-  password.value = "demo123";
-  error.value = "";
-}
-
 async function handleLogin() {
   error.value = "";
   try {
@@ -42,26 +36,6 @@ async function handleLogin() {
 
 <template>
   <AuthLayout title="Iniciar sesión" subtitle="Accede a tu cuenta de FinTrack">
-    <div
-      class="mb-5 rounded-xl border border-indigo-400/20 bg-indigo-500/10 p-3.5 text-sm"
-    >
-      <div class="flex items-start gap-2.5">
-        <div class="min-w-0 flex-1">
-          <p class="font-medium text-indigo-200">Cuenta de demostración</p>
-          <p class="mt-0.5 font-mono text-xs text-zinc-400">
-            demo@fintrack.app / demo123
-          </p>
-        </div>
-        <button
-          type="button"
-          class="shrink-0 text-xs font-semibold text-indigo-300 underline-offset-2 hover:text-indigo-200 hover:underline"
-          @click="fillDemo"
-        >
-          Rellenar
-        </button>
-      </div>
-    </div>
-
     <form class="space-y-4" @submit.prevent="handleLogin">
       <div>
         <label

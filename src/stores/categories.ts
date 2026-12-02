@@ -34,6 +34,12 @@ export const useCategoriesStore = defineStore("categories", () => {
     }
   }
 
+  function reset(): void {
+    items.value = [];
+    loaded.value = false;
+    error.value = null;
+  }
+
   return {
     items,
     loading,
@@ -43,5 +49,6 @@ export const useCategoriesStore = defineStore("categories", () => {
     incomeCategories,
     byId,
     fetchAll,
+    reset,
   };
 });

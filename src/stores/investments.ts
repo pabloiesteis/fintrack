@@ -148,6 +148,12 @@ export const useInvestmentsStore = defineStore("investments", () => {
     }
   }
 
+  function reset(): void {
+    items.value = [];
+    loaded.value = false;
+    error.value = null;
+  }
+
   return {
     items,
     loading,
@@ -163,5 +169,6 @@ export const useInvestmentsStore = defineStore("investments", () => {
     update,
     remove,
     refreshQuotes,
+    reset,
   };
 });

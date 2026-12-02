@@ -5,17 +5,21 @@ transacciones, presupuestos e inversiones.
 
 ## Stack
 
-Vue 3 + TypeScript + Vite + Tailwind CSS 4 + Pinia + Vue Router. Gráficos SVG propios
-(sin dependencias extra). Requiere Node `^22.18.0 || >=24.12.0`.
+Vue 3 + TypeScript + Vite + Tailwind CSS 4 + Pinia + Vue Router + ApexCharts.
+Requiere Node `^22.18.0 || >=24.12.0`.
 
 ## Puesta en marcha
+
+Asegúrate de tener el backend NestJS (`../backend`) arrancado en `http://localhost:3000`
+(o configura `VITE_API_URL` en `.env.local` a partir de `.env.example`).
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abre la URL que muestra Vite (por defecto `http://localhost:5173`).
+Abre la URL que muestra Vite (por defecto `http://localhost:5173`). En desarrollo,
+las llamadas a `/api` se redirigen automáticamente al backend mediante el proxy de Vite.
 
 ### Scripts
 

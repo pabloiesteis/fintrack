@@ -172,6 +172,14 @@ export const useTransactionsStore = defineStore("transactions", () => {
     }
   }
 
+  function reset(): void {
+    items.value = [];
+    loaded.value = false;
+    error.value = null;
+    resetFilters();
+    page.value = 1;
+  }
+
   return {
     items,
     sorted,
@@ -194,5 +202,6 @@ export const useTransactionsStore = defineStore("transactions", () => {
     create,
     update,
     remove,
+    reset,
   };
 });
