@@ -98,10 +98,15 @@ async function submit() {
       await budgetsStore.fetchMonth(saved.month);
     }
 
-    toast.success(props.budget ? "Presupuesto actualizado" : "Presupuesto creado");
+    toast.success(
+      props.budget ? "Presupuesto actualizado" : "Presupuesto creado",
+    );
     open.value = false;
   } catch (err) {
-    submitError.value = getErrorMessage(err, "No se pudo guardar el presupuesto");
+    submitError.value = getErrorMessage(
+      err,
+      "No se pudo guardar el presupuesto",
+    );
   }
 }
 </script>
@@ -144,7 +149,9 @@ async function submit() {
         />
       </div>
 
-      <p class="rounded-lg border border-white/8 bg-white/[0.03] px-3.5 py-2.5 text-xs leading-relaxed text-zinc-400">
+      <p
+        class="rounded-lg border border-white/8 bg-white/3 px-3.5 py-2.5 text-xs leading-relaxed text-zinc-400"
+      >
         El gasto se calcula automáticamente a partir de las transacciones de esa
         categoría y mes.
       </p>
@@ -160,10 +167,18 @@ async function submit() {
     </form>
 
     <template #footer>
-      <AppButton variant="secondary" :disabled="budgetsStore.saving" @click="open = false">
+      <AppButton
+        variant="secondary"
+        :disabled="budgetsStore.saving"
+        @click="open = false"
+      >
         Cancelar
       </AppButton>
-      <AppButton type="submit" form="budget-form" :loading="budgetsStore.saving">
+      <AppButton
+        type="submit"
+        form="budget-form"
+        :loading="budgetsStore.saving"
+      >
         {{ props.budget ? "Guardar cambios" : "Crear presupuesto" }}
       </AppButton>
     </template>

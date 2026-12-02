@@ -49,7 +49,10 @@ const categoryOptions = computed(() => {
     form.type === "income"
       ? categoriesStore.incomeCategories
       : categoriesStore.expenseCategories;
-  return source.map((category) => ({ value: category.id, label: category.name }));
+  return source.map((category) => ({
+    value: category.id,
+    label: category.name,
+  }));
 });
 
 function resetErrors() {
@@ -111,7 +114,9 @@ function validate(): boolean {
     errors.categoryId = "Selecciona una categoría";
   }
 
-  return !errors.amount && !errors.description && !errors.date && !errors.categoryId;
+  return (
+    !errors.amount && !errors.description && !errors.date && !errors.categoryId
+  );
 }
 
 async function submit() {
@@ -137,7 +142,10 @@ async function submit() {
 
     open.value = false;
   } catch (err) {
-    submitError.value = getErrorMessage(err, "No se pudo guardar la transacción");
+    submitError.value = getErrorMessage(
+      err,
+      "No se pudo guardar la transacción",
+    );
   }
 }
 </script>
@@ -164,7 +172,7 @@ async function submit() {
             :class="
               form.type === 'expense'
                 ? 'border-rose-400/40 bg-rose-500/10 text-rose-200'
-                : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-200'
+                : 'border-white/10 bg-white/2 text-zinc-400 hover:bg-white/6 hover:text-zinc-200'
             "
             @click="form.type = 'expense'"
           >
@@ -176,7 +184,7 @@ async function submit() {
             :class="
               form.type === 'income'
                 ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-200'
-                : 'border-white/10 bg-white/[0.02] text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-200'
+                : 'border-white/10 bg-white/2 text-zinc-400 hover:bg-white/6 hover:text-zinc-200'
             "
             @click="form.type = 'income'"
           >
@@ -243,7 +251,11 @@ async function submit() {
     </form>
 
     <template #footer>
-      <AppButton variant="secondary" :disabled="transactionsStore.saving" @click="open = false">
+      <AppButton
+        variant="secondary"
+        :disabled="transactionsStore.saving"
+        @click="open = false"
+      >
         Cancelar
       </AppButton>
       <AppButton

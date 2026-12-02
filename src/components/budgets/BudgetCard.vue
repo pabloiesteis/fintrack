@@ -20,7 +20,10 @@ const statusConfig = computed(
   () =>
     ({
       ok: { label: "En curso", classes: "bg-emerald-50 text-emerald-700" },
-      warning: { label: "Cerca del límite", classes: "bg-amber-50 text-amber-700" },
+      warning: {
+        label: "Cerca del límite",
+        classes: "bg-amber-50 text-amber-700",
+      },
       over: { label: "Excedido", classes: "bg-rose-50 text-rose-700" },
     })[props.budget.status],
 );
@@ -35,7 +38,7 @@ const statusConfig = computed(
           v-else
           class="flex size-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-400"
         >
-          <TagIcon class="size-[18px]" />
+          <TagIcon class="size-4.5" />
         </span>
         <div class="min-w-0">
           <p class="truncate text-sm font-semibold text-gray-900">
@@ -75,7 +78,9 @@ const statusConfig = computed(
         <p class="text-xl font-semibold tracking-tight text-gray-900">
           {{ formatCurrency(budget.spent) }}
         </p>
-        <p class="text-sm text-gray-500">de {{ formatCurrency(budget.amount) }}</p>
+        <p class="text-sm text-gray-500">
+          de {{ formatCurrency(budget.amount) }}
+        </p>
       </div>
       <div class="mt-2">
         <ProgressBar :value="budget.percent" size="md" />
