@@ -200,9 +200,9 @@ onMounted(async () => {
       />
     </div>
 
-    <div class="flex flex-1 gap-3">
+    <div class="flex flex-1 flex-wrap gap-4">
       <!-- Gráficos de barras -->
-      <div class="mt-6 w-[75%] gap-6 flex flex-col">
+      <div class="mt-6 gap-6 flex flex-1 flex-col">
         <div
           class="flex flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
         >
@@ -300,7 +300,7 @@ onMounted(async () => {
       </div>
 
       <!-- Graficos donut -->
-      <div class="mt-6 w-[25%] grid gap-6 xl:grid-cols-1">
+      <div class="mt-6 grid gap-6 xl:grid-cols-1">
         <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <div class="flex items-start justify-between gap-3">
             <div>

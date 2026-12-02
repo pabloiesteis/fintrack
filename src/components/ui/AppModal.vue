@@ -63,7 +63,7 @@ onBeforeUnmount(() => {
     <Transition name="modal">
       <div
         v-if="open"
-        class="dark-app fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-6"
+        class="dark-app fixed inset-0 z-50 flex items-end justify-center p-5 sm:items-center sm:p-6"
         role="dialog"
         aria-modal="true"
         :aria-label="title"
