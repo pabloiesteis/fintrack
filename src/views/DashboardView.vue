@@ -15,6 +15,7 @@ import {
 import BarChart from "@/components/ui/BarChart.vue";
 import CategoryIcon from "@/components/ui/CategoryIcon.vue";
 import DonutChart from "@/components/ui/DonutChart.vue";
+import DonutApexChart from "@/components/ui/DonutApexChart.vue";
 import EmptyState from "@/components/ui/EmptyState.vue";
 import PageHeader from "@/components/ui/PageHeader.vue";
 import ProgressBar from "@/components/ui/ProgressBar.vue";
@@ -233,9 +234,17 @@ onMounted(async () => {
         </div>
         <div class="mt-5">
           <DonutChart
+            v-show="false"
             :data="expenseSegments"
             :size="170"
             :thickness="20"
+            :center-value="formatCompactCurrency(totals.expense)"
+            center-label="Gastos del mes"
+          />
+          <DonutApexChart
+            :data="expenseSegments"
+            :size="300"
+            :thickness="40"
             :center-value="formatCompactCurrency(totals.expense)"
             center-label="Gastos del mes"
           />
@@ -339,32 +348,14 @@ onMounted(async () => {
         </div>
 
         <div v-if="portfolio.positions" class="mt-5">
-          <DonutChart
+          <DonutApexChart
             :data="investmentsStore.allocation"
-            :size="150"
-            :thickness="18"
-            :show-legend="false"
+            :size="300"
+            :thickness="40"
             :center-value="formatCompactCurrency(portfolio.value)"
             center-label="Valor"
           />
-          <ul class="mt-5 space-y-2.5">
-            <li
-              v-for="segment in investmentsStore.allocation"
-              :key="segment.label"
-              class="-mx-2 flex items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-sm transition-colors hover:bg-white/4"
-            >
-              <span class="flex items-center gap-2 text-gray-600">
-                <span
-                  class="size-2.5 rounded-full"
-                  :style="{ backgroundColor: segment.color }"
-                />
-                {{ segment.label }}
-              </span>
-              <span class="font-medium text-gray-900">{{
-                formatCurrency(segment.value)
-              }}</span>
-            </li>
-          </ul>
+
           <div
             class="mt-4 flex items-center justify-between border-t border-gray-100 pt-3 text-sm"
           >

@@ -471,20 +471,20 @@ onMounted(async () => {
           <p class="mt-0.5 text-xs text-gray-500">Por tipo de activo</p>
           <div class="mt-5">
             <DonutChart
-              v-if="true"
+              v-show="false"
               :data="investmentsStore.allocation"
               :size="170"
               :thickness="20"
               :center-value="formatCompactCurrency(totals.value)"
-              center-label="Valor cartera"
+              center-label="Valor total"
             />
             <DonutApexChart
               v-show="true"
               :data="investmentsStore.allocation"
-              :size="280"
+              :size="270"
               :thickness="40"
               :center-value="formatCurrency(totals.value)"
-              center-label="Valor cartera"
+              center-label="Valor total"
             />
           </div>
         </div>

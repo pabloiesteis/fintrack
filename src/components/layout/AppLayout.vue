@@ -28,11 +28,13 @@ function closeSidebar() {
       @click="closeSidebar"
     />
 
-    <div class="flex min-w-0 flex-1 flex-col overflow-hidden bg-[radial-gradient(circle_at_top,rgba(129,140,248,0.08),transparent_35%),linear-gradient(180deg,#0b0b12_0%,#09090f_100%)]">
+    <div
+      class="flex min-w-0 flex-1 flex-col overflow-hidden bg-[radial-gradient(circle_at_top,rgba(129,140,248,0.08),transparent_35%),linear-gradient(180deg,#0b0b12_0%,#09090f_100%)]"
+    >
       <AppNavbar @toggle-sidebar="toggleSidebar" />
 
       <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
-        <div class="mx-auto max-w-7xl">
+        <div class="mx-auto w-full lg:w-[80%] lg:max-w-full">
           <RouterView />
         </div>
       </main>
