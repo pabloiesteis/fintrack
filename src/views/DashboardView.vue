@@ -110,7 +110,7 @@ const expenseSegments = computed<ChartSegment[]>(() => {
 });
 
 const recentTransactions = computed(() =>
-  transactionsStore.forMonth(month.value).slice(0, 6),
+  transactionsStore.forMonth(month.value).slice(0, 12),
 );
 
 const recentView = computed(() =>
@@ -219,84 +219,71 @@ onMounted(async () => {
             <BarChart :data="monthlySeries" />
           </div>
         </div>
-        <div
-          class="rounded-2xl border h-full border-gray-200 bg-white p-5 shadow-sm"
-        >
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <h2 class="text-sm font-semibold text-gray-900">Presupuestos</h2>
-              <p class="mt-0.5 text-xs text-gray-500">
-                {{ formatCurrency(budgetsStore.totals.spent) }} de
-                {{ formatCurrency(budgetsStore.totals.budgeted) }} utilizados
-              </p>
-            </div>
-            <RouterLink
-              to="/budgets"
-              class="text-xs font-medium text-indigo-600 hover:text-indigo-700"
-            >
-              Ver todos
-            </RouterLink>
-          </div>
-
-          <div v-if="budgetProgress.length" class="mt-4 space-y-1">
-            <RouterLink
-              v-for="budget in budgetProgress"
-              :key="budget.id"
-              to="/budgets"
-              class="block rounded-xl px-3 py-3 transition-colors hover:bg-white/4"
-            >
-              <div class="flex items-center gap-3">
-                <CategoryIcon
-                  v-if="budget.category"
-                  :category="budget.category"
-                  size="sm"
-                />
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <p class="truncate text-sm font-medium text-gray-800">
-                      {{ budget.category?.name ?? "Categoría" }}
-                    </p>
-                    <p class="shrink-0 text-xs text-gray-500">
-                      {{ formatCurrency(budget.spent) }} /
-                      {{ formatCurrency(budget.amount) }}
-                    </p>
-                  </div>
-                  <div class="mt-2">
-                    <ProgressBar :value="budget.percent" size="sm" />
-                  </div>
-                </div>
-                <span
-                  class="w-12 shrink-0 text-right text-xs font-semibold"
-                  :class="
-                    budget.status === 'over'
-                      ? 'text-rose-600'
-                      : budget.status === 'warning'
-                        ? 'text-amber-600'
-                        : 'text-emerald-600'
-                  "
-                >
-                  {{ formatPercent(budget.percent) }}
-                </span>
-              </div>
-            </RouterLink>
-          </div>
-
-          <EmptyState
-            v-else
-            title="Sin presupuestos este mes"
-            description="Crea presupuestos por categoría para controlar mejor tus gastos."
-            :icon="BanknotesIcon"
-          >
-            <template #action>
-              <RouterLink
-                to="/budgets?new=1"
-                class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
-              >
-                Crear presupuesto
-              </RouterLink>
-            </template>
-          </EmptyState>
+        <div class="rounded-2xl border h-full border-gray-200 bg-white shadow-sm">
+      <div class="flex items-center justify-between gap-3 px-5 py-4">
+        <div>
+          <h2 class="text-sm font-semibold text-gray-900">
+            Últimos movimientos
+          </h2>
+          <p class="mt-0.5 text-xs text-gray-500">
+            Los movimientos más recientes del mes
+          </p>
         </div>
+        <RouterLink
+          to="/transactions"
+          class="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+        >
+          Ver todos
+        </RouterLink>
+      </div>
+
+      <ul v-if="recentView.length">
+        <li
+          v-for="{ transaction, category } in recentView"
+          :key="transaction.id"
+          class="flex items-center gap-3 px-5 py-3.5 border-t border-gray-100 transition-colors hover:bg-white/4"
+        >
+          <CategoryIcon v-if="category" :category="category" size="md" />
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-sm font-medium text-gray-900">
+              {{ transaction.description }}
+            </p>
+            <p class="mt-0.5 text-xs text-gray-500">
+              {{ category?.name ?? "Sin categoría" }}
+              · {{ formatDateShort(transaction.date) }}
+            </p>
+          </div>
+          <p
+            class="shrink-0 text-sm font-semibold"
+            :class="
+              transaction.type === 'income'
+                ? 'text-emerald-600'
+                : 'text-rose-600'
+            "
+          >
+            {{ transaction.type === "income" ? "+" : "−"
+            }}{{ formatCurrency(transaction.amount) }}
+          </p>
+        </li>
+      </ul>
+
+      <EmptyState
+        v-else
+        title="Sin movimientos este mes"
+        description="Registra tu primer ingreso o gasto para empezar a ver tus estadísticas."
+        :icon="BanknotesIcon"
+      >
+        <template #action>
+          <RouterLink
+            to="/transactions?new=1"
+            class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+          >
+            <PlusIcon class="size-4" />
+            Nueva transacción
+          </RouterLink>
+        </template>
+      </EmptyState>
+    </div>
       </div>
 
       <!-- Graficos donut -->
@@ -385,70 +372,84 @@ onMounted(async () => {
     </div>
 
     <!-- Últimos movimientos -->
-    <div class="mt-6 rounded-2xl border border-gray-200 bg-white shadow-sm">
-      <div class="flex items-center justify-between gap-3 px-5 py-4">
-        <div>
-          <h2 class="text-sm font-semibold text-gray-900">
-            Últimos movimientos
-          </h2>
-          <p class="mt-0.5 text-xs text-gray-500">
-            Los movimientos más recientes del mes
-          </p>
-        </div>
-        <RouterLink
-          to="/transactions"
-          class="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+     <div
+          class="rounded-2xl border h-full border-gray-200 bg-white p-5 shadow-sm mt-6 "
         >
-          Ver todos
-        </RouterLink>
-      </div>
-
-      <ul v-if="recentView.length">
-        <li
-          v-for="{ transaction, category } in recentView"
-          :key="transaction.id"
-          class="flex items-center gap-3 px-5 py-3.5 border-t border-gray-100 transition-colors hover:bg-white/4"
-        >
-          <CategoryIcon v-if="category" :category="category" size="md" />
-          <div class="min-w-0 flex-1">
-            <p class="truncate text-sm font-medium text-gray-900">
-              {{ transaction.description }}
-            </p>
-            <p class="mt-0.5 text-xs text-gray-500">
-              {{ category?.name ?? "Sin categoría" }}
-              · {{ formatDateShort(transaction.date) }}
-            </p>
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm font-semibold text-gray-900">Presupuestos</h2>
+              <p class="mt-0.5 text-xs text-gray-500">
+                {{ formatCurrency(budgetsStore.totals.spent) }} de
+                {{ formatCurrency(budgetsStore.totals.budgeted) }} utilizados
+              </p>
+            </div>
+            <RouterLink
+              to="/budgets"
+              class="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+            >
+              Ver todos
+            </RouterLink>
           </div>
-          <p
-            class="shrink-0 text-sm font-semibold"
-            :class="
-              transaction.type === 'income'
-                ? 'text-emerald-600'
-                : 'text-rose-600'
-            "
-          >
-            {{ transaction.type === "income" ? "+" : "−"
-            }}{{ formatCurrency(transaction.amount) }}
-          </p>
-        </li>
-      </ul>
 
-      <EmptyState
-        v-else
-        title="Sin movimientos este mes"
-        description="Registra tu primer ingreso o gasto para empezar a ver tus estadísticas."
-        :icon="BanknotesIcon"
-      >
-        <template #action>
-          <RouterLink
-            to="/transactions?new=1"
-            class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+          <div v-if="budgetProgress.length" class="mt-4 space-y-1">
+            <RouterLink
+              v-for="budget in budgetProgress"
+              :key="budget.id"
+              to="/budgets"
+              class="block rounded-xl px-3 py-3 transition-colors hover:bg-white/4"
+            >
+              <div class="flex items-center gap-3">
+                <CategoryIcon
+                  v-if="budget.category"
+                  :category="budget.category"
+                  size="sm"
+                />
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <p class="truncate text-sm font-medium text-gray-800">
+                      {{ budget.category?.name ?? "Categoría" }}
+                    </p>
+                    <p class="shrink-0 text-xs text-gray-500">
+                      {{ formatCurrency(budget.spent) }} /
+                      {{ formatCurrency(budget.amount) }}
+                    </p>
+                  </div>
+                  <div class="mt-2">
+                    <ProgressBar :value="budget.percent" size="sm" />
+                  </div>
+                </div>
+                <span
+                  class="w-12 shrink-0 text-right text-xs font-semibold"
+                  :class="
+                    budget.status === 'over'
+                      ? 'text-rose-600'
+                      : budget.status === 'warning'
+                        ? 'text-amber-600'
+                        : 'text-emerald-600'
+                  "
+                >
+                  {{ formatPercent(budget.percent) }}
+                </span>
+              </div>
+            </RouterLink>
+          </div>
+
+          <EmptyState
+            v-else
+            title="Sin presupuestos este mes"
+            description="Crea presupuestos por categoría para controlar mejor tus gastos."
+            :icon="BanknotesIcon"
           >
-            <PlusIcon class="size-4" />
-            Nueva transacción
-          </RouterLink>
-        </template>
-      </EmptyState>
-    </div>
+            <template #action>
+              <RouterLink
+                to="/budgets?new=1"
+                class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700"
+              >
+                Crear presupuesto
+              </RouterLink>
+            </template>
+          </EmptyState>
+        </div>
+    
   </div>
 </template>
