@@ -15,7 +15,6 @@ import {
 import InvestmentFormModal from "@/components/investments/InvestmentFormModal.vue";
 import AppButton from "@/components/ui/AppButton.vue";
 import ConfirmDialog from "@/components/ui/ConfirmDialog.vue";
-import DonutChart from "@/components/ui/DonutChart.vue";
 import DonutApexChart from "@/components/ui/DonutApexChart.vue";
 import EmptyState from "@/components/ui/EmptyState.vue";
 import PageHeader from "@/components/ui/PageHeader.vue";

@@ -16,12 +16,10 @@ coverage
 
 /docs
 /memoria
-/MEMORIA
 
-# Variables de entorno (plantilla versionada)
+# Variables de entorno 
 .env
 .env.*
-!.env.example
 
 # Editor directories and files
 .vscode/*

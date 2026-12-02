@@ -14,7 +14,6 @@ import {
 } from "@heroicons/vue/24/outline";
 import BarChart from "@/components/ui/BarChart.vue";
 import CategoryIcon from "@/components/ui/CategoryIcon.vue";
-import DonutChart from "@/components/ui/DonutChart.vue";
 import DonutApexChart from "@/components/ui/DonutApexChart.vue";
 import EmptyState from "@/components/ui/EmptyState.vue";
 import PageHeader from "@/components/ui/PageHeader.vue";
