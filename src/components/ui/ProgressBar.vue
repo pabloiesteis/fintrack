@@ -28,7 +28,9 @@ const toneClasses: Record<Exclude<Tone, "auto">, string> = {
   rose: "bg-rose-500",
 };
 
-const barClass = computed(() => toneClasses[effectiveTone.value as Exclude<Tone, "auto">]);
+const barClass = computed(
+  () => toneClasses[effectiveTone.value as Exclude<Tone, "auto">],
+);
 </script>
 
 <template>

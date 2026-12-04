@@ -6,7 +6,6 @@ import {
   ArrowTrendingUpIcon,
   ArrowUpRightIcon,
   BanknotesIcon,
-  ChartBarIcon,
   ChartPieIcon,
   CurrencyDollarIcon,
   PlusIcon,
@@ -19,6 +18,7 @@ import EmptyState from "@/components/ui/EmptyState.vue";
 import PageHeader from "@/components/ui/PageHeader.vue";
 import ProgressBar from "@/components/ui/ProgressBar.vue";
 import StatCard from "@/components/ui/StatCard.vue";
+import { initials } from "@/utils/format";
 import { useBudgetsStore } from "@/stores/budgets";
 import { useCategoriesStore } from "@/stores/categories";
 import { useInvestmentsStore } from "@/stores/investments";
@@ -142,7 +142,7 @@ onMounted(async () => {
   <div>
     <PageHeader
       title="Dashboard"
-      :subtitle="`Resumen de tus finanzas en ${monthLabel.toLowerCase()}.`"
+      :subtitle="`Resumen de tus finanzas en ${monthLabel}.`"
     >
       <template #actions>
         <input
@@ -213,7 +213,6 @@ onMounted(async () => {
               </h2>
               <p class="mt-0.5 text-xs text-gray-500">Últimos 6 meses</p>
             </div>
-            <ChartBarIcon class="size-5 text-gray-300" />
           </div>
           <div class="flex flex-col mt-5">
             <BarChart :data="monthlySeries" />
@@ -308,10 +307,9 @@ onMounted(async () => {
                 Gastos por categoría
               </h2>
               <p class="mt-0.5 text-xs capitalize text-gray-500">
-                {{ monthLabel }}
+                {{ formatMonth(month, "short") }}
               </p>
             </div>
-            <ChartPieIcon class="size-5 text-gray-300" />
           </div>
           <div class="mt-5">
             <DonutApexChart

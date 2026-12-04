@@ -29,7 +29,6 @@ const props = withDefaults(
 
 const chartRef = ref<InstanceType<typeof VueApexCharts> | null>(null);
 const hiddenLabels = ref<Set<string>>(new Set());
-const hoveredLabel = ref<string | null>(null);
 const hoveredIndex = ref<number | null>(null);
 
 // En donut, series debe mantener valores numéricos

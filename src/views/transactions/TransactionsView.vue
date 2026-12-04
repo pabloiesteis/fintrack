@@ -25,7 +25,7 @@ import { getErrorMessage } from "@/services";
 import { useCategoriesStore } from "@/stores/categories";
 import { useTransactionsStore } from "@/stores/transactions";
 import type { Transaction } from "@/types";
-import { currentMonth, formatDate } from "@/utils/date";
+import { currentMonth, formatDate, formatMonth } from "@/utils/date";
 import { formatCurrency } from "@/utils/format";
 
 const transactionsStore = useTransactionsStore();
@@ -164,7 +164,7 @@ onMounted(async () => {
 
     <!-- Filtros -->
     <div class="mt-6 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
-      <div class="grid sm:grid-cols-4 gap-3">
+      <div class="flex flex-1 gap-3">
         <div class="relative w-full">
           <MagnifyingGlassIcon
             class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-400"
@@ -176,16 +176,6 @@ onMounted(async () => {
             class="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-9 pr-3.5 text-sm text-gray-900 shadow-sm outline-none transition placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
           />
         </div>
-
-        <button
-          v-if="hasFilters"
-          type="button"
-          class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50"
-          @click="transactionsStore.resetFilters()"
-        >
-          <XMarkIcon class="size-4" />
-          Limpiar
-        </button>
 
         <select
           v-model="transactionsStore.filters.type"
@@ -211,10 +201,19 @@ onMounted(async () => {
         </select>
 
         <input
+          class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-700 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
           v-model="transactionsStore.filters.month"
           type="month"
-          class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-700 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
         />
+        <button
+          v-if="hasFilters"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50"
+          @click="transactionsStore.resetFilters()"
+        >
+          <XMarkIcon class="size-4" />
+          Limpiar
+        </button>
       </div>
     </div>
 

@@ -48,6 +48,18 @@ const selectedMonth = computed({
 
 const monthLabel = computed(() => formatMonth(budgetsStore.month));
 
+const budgetCards = computed(() =>
+  [...budgetsStore.withProgress].sort((a, b) => a.id - b.id),
+);
+
+const budgetOrder = computed(() => {
+  const order = new Map<number, number>();
+  [...budgetsStore.withProgress]
+    .sort((a, b) => b.percent - a.percent)
+    .forEach((budget, index) => order.set(budget.id, index));
+  return order;
+});
+
 const deleteMessage = computed(() => {
   if (!deleting.value) return "";
   const category = categoriesStore.byId(deleting.value.categoryId);
@@ -117,7 +129,9 @@ onMounted(async () => {
     </PageHeader>
 
     <div class="mt-2 text-sm text-gray-500">
-      Mostrando los presupuestos de <span class="font-medium text-gray-700">{{ monthLabel }}</span>.
+      Mostrando los presupuestos de
+      <span class="font-medium text-gray-700">{{ monthLabel }}</span
+      >.
     </div>
 
     <div
@@ -146,7 +160,11 @@ onMounted(async () => {
       <StatCard
         label="Disponible"
         :value="formatCurrency(budgetsStore.totals.remaining)"
-        :hint="budgetsStore.totals.remaining < 0 ? 'Presupuesto excedido' : 'Margen restante'"
+        :hint="
+          budgetsStore.totals.remaining < 0
+            ? 'Presupuesto excedido'
+            : 'Margen restante'
+        "
         :icon="ScaleIcon"
         :tone="budgetsStore.totals.remaining < 0 ? 'amber' : 'emerald'"
       />
@@ -188,25 +206,33 @@ onMounted(async () => {
     </div>
 
     <!-- Tarjetas -->
-    <div v-if="budgetsStore.loading" class="flex items-center justify-center gap-2 py-16 text-sm text-gray-500">
-      <ArrowPathIcon class="size-5 animate-spin text-indigo-500" />
-      Cargando presupuestos...
-    </div>
-
     <div
-      v-else-if="budgetsStore.withProgress.length"
-      class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+      v-if="budgetCards.length"
+      class="mt-6 grid gap-4 transition-opacity sm:grid-cols-2 xl:grid-cols-3"
+      :class="{ 'pointer-events-none opacity-60': budgetsStore.loading }"
     >
       <BudgetCard
-        v-for="budget in budgetsStore.withProgress"
+        v-for="budget in budgetCards"
         :key="budget.id"
         :budget="budget"
+        :style="{ order: budgetOrder.get(budget.id) ?? 0 }"
         @edit="openEdit(budget)"
         @delete="openDelete(budget)"
       />
     </div>
 
-    <div v-else class="mt-6 rounded-2xl border border-gray-200 bg-white shadow-sm">
+    <div
+      v-if="budgetsStore.loading"
+      class="mt-3 flex items-center justify-center gap-2 text-sm text-gray-500"
+    >
+      <ArrowPathIcon class="size-5 animate-spin text-indigo-500" />
+      Actualizando presupuestos...
+    </div>
+
+    <div
+      v-else-if="!budgetCards.length"
+      class="mt-6 rounded-2xl border border-gray-200 bg-white shadow-sm"
+    >
       <EmptyState
         title="Sin presupuestos para este mes"
         description="Crea un presupuesto por categoría para controlar cuánto puedes gastar y compararlo con tus movimientos reales."
@@ -221,7 +247,11 @@ onMounted(async () => {
       </EmptyState>
     </div>
 
-    <BudgetFormModal v-model="showForm" :budget="editing" :month="budgetsStore.month" />
+    <BudgetFormModal
+      v-model="showForm"
+      :budget="editing"
+      :month="budgetsStore.month"
+    />
 
     <ConfirmDialog
       v-model="showDelete"

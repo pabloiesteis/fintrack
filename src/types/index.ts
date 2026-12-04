@@ -80,7 +80,6 @@ export interface Investment {
   quantity: number;
   buyPrice: number;
   currentPrice: number;
-  /** Divisa ISO 4217. De momento la app trabaja en EUR */
   currency: string;
   createdAt?: string;
 }

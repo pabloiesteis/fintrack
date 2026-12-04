@@ -62,10 +62,11 @@ export function formatMonth(
 ): string {
   const [year, monthNumber] = month.split("-").map(Number);
   const index = (monthNumber ?? 1) - 1;
-  const names = style === "long" ? MONTHS_LONG : MONTHS_SHORT;
+  const names = MONTHS_LONG;
   const label = names[index] ?? "";
   const capitalized = label.charAt(0).toUpperCase() + label.slice(1);
-  return `${capitalized} ${year}`;
+  if (style == "long") return `${capitalized} de ${year}`;
+  else return `${capitalized}`;
 }
 
 export function formatDate(date: string): string {
